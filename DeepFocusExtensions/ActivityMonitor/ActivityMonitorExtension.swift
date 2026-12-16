@@ -3,7 +3,7 @@ import DeviceActivity
 import Foundation
 
 /// Puts Deep Focus's shields up when a session's schedule starts and takes them down when it ends,
-/// so a session still ends on time when Lockin has been killed. Also shields an app again when its
+/// so a session still ends on time when Focuslings has been killed. Also shields an app again when its
 /// "Open anyway" grace (`.lockinGrace`) runs out.
 ///
 /// Every callback syncs with the state the app recorded rather than applying or clearing blindly:

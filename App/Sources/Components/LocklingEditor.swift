@@ -3,7 +3,7 @@ import DesignSystem
 import Model
 import SwiftUI
 
-/// One part of a Lockling the editor changes, in the avatar code's order.
+/// One part of a Focusling the editor changes, in the avatar code's order.
 enum LocklingPart: String, CaseIterable, Identifiable {
     case body
     case colour
@@ -60,12 +60,12 @@ enum LocklingPart: String, CaseIterable, Identifiable {
     }
 }
 
-/// The Lockling maker: the creature, big, then a row of parts and the choices for the one picked.
-/// Used by onboarding and by Settings › Edit Lockling.
+/// The Focusling maker: the creature, big, then a row of parts and the choices for the one picked.
+/// Used by onboarding and by Settings › Edit Focusling.
 ///
 /// It offers what you own (M5): the defaults, the items you've bought (`owned`), the Plus options
-/// (which open the paywall without Plus) and whatever the Lockling had on when the editor opened.
-/// More come from the coin shop. Onboarding passes no `owned`: the first Lockling is free to make
+/// (which open the paywall without Plus) and whatever the Focusling had on when the editor opened.
+/// More come from the coin shop. Onboarding passes no `owned`: the first Focusling is free to make
 /// (SPEC.md §1.1), and the app keeps the parts picked there.
 struct LocklingEditor: View {
     @Binding var avatar: AvatarCode
@@ -77,8 +77,8 @@ struct LocklingEditor: View {
     var owned: Set<String>? = nil
 
     @State private var part: LocklingPart = .body
-    /// The Lockling as the editor found it: its parts stay on offer even if they aren't items
-    /// you own (a Lockling made before the shop).
+    /// The Focusling as the editor found it: its parts stay on offer even if they aren't items
+    /// you own (a Focusling made before the shop).
     @State private var original: AvatarCode? = nil
 
     var body: some View {
@@ -86,7 +86,7 @@ struct LocklingEditor: View {
             LocklingHero(avatar: avatar, pose: .idle, size: heroSize)
                 .bump(on: avatar)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Your Lockling")
+                .accessibilityLabel("Your Focusling")
 
             VStack(spacing: LKSpacing.l) {
                 PartTabs(selection: $part)
@@ -159,7 +159,7 @@ private struct PartTabs: View {
     }
 }
 
-/// The choices for one part, side by side, scrolling sideways. Each shows the Lockling wearing it
+/// The choices for one part, side by side, scrolling sideways. Each shows the Focusling wearing it
 /// (or the colour itself), with a crown on the Plus ones.
 private struct OptionStrip: View {
     let part: LocklingPart
@@ -196,7 +196,7 @@ private struct OptionStrip: View {
                         .buttonStyle(TileButtonStyle())
                         .id(option.id)
                         .accessibilityLabel(option.name)
-                        .accessibilityValue(isLocked ? Text("Lockin Plus") : Text(""))
+                        .accessibilityValue(isLocked ? Text("Focuslings Plus") : Text(""))
                         .accessibilityAddTraits(isSelected ? .isSelected : [])
                     }
                 }
@@ -220,7 +220,7 @@ private struct OptionStrip: View {
 private struct OptionChip: View {
     let part: LocklingPart
     let option: CreatureOption
-    /// The Lockling with this option on.
+    /// The Focusling with this option on.
     let preview: AvatarCode
     let isSelected: Bool
     let showsCrown: Bool

@@ -14,7 +14,7 @@ extension ReportReason {
     }
 }
 
-/// Report someone to the Lockin team (SPEC.md §7): pick a reason, send.
+/// Report someone to the Focuslings team (SPEC.md §7): pick a reason, send.
 struct ReportSheet: View {
     @ObservedObject var friends: FriendsStore
     let person: Friend

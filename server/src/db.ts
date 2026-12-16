@@ -1076,7 +1076,7 @@ export class Database {
     ]);
   }
 
-  // Lockin Plus (M7, src/plus.ts)
+  // Focuslings Plus (M7, src/plus.ts)
 
   /** Squad Boost: whether any member of the squad has Plus at `now`. */
   async squadBoosted(squadId: string, now: number): Promise<boolean> {

@@ -5,7 +5,7 @@ import Model
 import Testing
 @testable import Social
 
-// Lockin Plus in the stores (docs/milestones/M7.md): Squad Boost's accessory picker, Demo Buddy's
+// Focuslings Plus in the stores (docs/milestones/M7.md): Squad Boost's accessory picker, Demo Buddy's
 // button, and the account after `POST /me/plus/refresh`.
 
 @MainActor

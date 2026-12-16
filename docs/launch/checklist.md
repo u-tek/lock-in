@@ -40,7 +40,7 @@ launch can't happen without them.
 
 ## 1. Name, domain and email (Owner)
 
-- [ ] **Owner.** Settle the name. SPEC.md calls "Lockin" a working name and asks for `NAMES.md`
+- [ ] **Owner.** Settle the name. The name is now Focuslings (NAMES.md, 16 Dec 2026); check it is free
   (it doesn't exist yet; **Eng** can draft it with candidates). Check the App Store (try creating
   the name in App Store Connect), the domain, and TikTok, Instagram and YouTube handles.
 - [ ] **Owner.** Buy the domain. Cloudflare Registrar sells at cost in the same account as the
@@ -97,7 +97,7 @@ All the text is in `app-store-listing.md` and `app-review-notes.md`.
 - [ ] **Business:** accept the Paid Apps Agreement, and fill in the tax forms (as an Australian
   individual, usually a US W-8BEN plus your Australian details) and the bank account. Apple collects
   and pays GST on App Store sales in Australia. Ask an accountant about income tax.
-- [ ] **Products:** the subscription group "Lockin Plus", Monthly and Yearly (auto-renewable), and
+- [ ] **Products:** the subscription group "Focuslings Plus", Monthly and Yearly (auto-renewable), and
   Lifetime (non-consumable), using the IDs, prices and 7-day free trial in `app-review-notes.md`
   §6. Each needs a display name, a description and a review screenshot (the paywall). Decide on
   Family Sharing.
@@ -108,7 +108,7 @@ All the text is in `app-store-listing.md` and `app-review-notes.md`.
 - [ ] **Both.** A RevenueCat webhook to the Worker, so the server knows who has Plus for squad
   limits (open question 5). Eng builds it; you add the webhook's shared secret to RevenueCat and to
   the Worker's secrets. **Eng done (M7):** `POST /webhooks/revenuecat` and `POST /me/plus/refresh`;
-  the secrets are `REVENUECAT_WEBHOOK_AUTH` and `REVENUECAT_SECRET_KEY` (`server/README.md`, "Lockin
+  the secrets are `REVENUECAT_WEBHOOK_AUTH` and `REVENUECAT_SECRET_KEY` (`server/README.md`, "Focuslings
   Plus").
 
 ## 5. TestFlight with real students (Both)
@@ -168,7 +168,7 @@ All the text is in `app-store-listing.md` and `app-review-notes.md`.
 - [ ] Retention jobs (a Worker Cron Trigger) that do what the privacy policy promises: purge
   deleted accounts, expired invite codes, old events and closed reports.
 - [ ] Sign in with Apple server-to-server notifications (consent revoked, Apple Account deleted)
-  delete the Lockin account or sign it out. **Owner** enters the endpoint URL on the App ID in the
+  delete the Focuslings account or sign it out. **Owner** enters the endpoint URL on the App ID in the
   developer portal.
 
 **Analytics review** (SPEC.md §5.6, CLAUDE.md "integer event counts only")
@@ -176,7 +176,7 @@ All the text is in `app-store-listing.md` and `app-review-notes.md`.
 - [ ] **Both.** Choose the analytics provider: Eng writes the options up in `docs/decisions/` and
   you decide. **Eng done:** `docs/decisions/0010-analytics-provider.md` recommends no third-party
   provider (App Store Connect for retention, the app's counts as daily totals on our own Worker,
-  `POST /metrics`, already built); TelemetryDeck is the fallback. Requirements: integer counts only, nothing linked to the Lockin account, a privacy
+  `POST /metrics`, already built); TelemetryDeck is the fallback. Requirements: integer counts only, nothing linked to the Focuslings account, a privacy
   manifest, a free tier. Options include a privacy-first service such as TelemetryDeck, or no
   provider at all, using App Store Connect's App Analytics for retention (opted-in users only) and
   the server's own counts (open question 11). Then write the sink in `AppServices.analytics`.
@@ -245,8 +245,8 @@ from each platform's own library.
 | 1 | "POV: your friends' timers live in your Dynamic Island" | Phone in hand. Friends join one by one (+1, +2, +3), then a long-press shows everyone's countdown | A real squad of 3 or 4 |
 | 2 | Desk mode, study with me | Phone on its side on a charger beside a laptop and notes, in StandBy, with the squad row counting down. A 50-minute timelapse cut to 20 seconds, ending with everyone "Done" | StandBy, a tidy desk, good light or a night-time setup |
 | 3 | "We hatched a pet by studying" | The egg hatching after the first group session, then later stages over a few weeks | M5 |
-| 4 | Make your Lockling | A quick montage of building Locklings: "which one are you?" | M1 (works today) |
-| 5 | "I slipped" | Opening a blocked app and your Lockling sweating in front of the whole squad | Deep Focus (M8) |
+| 4 | Make your Focusling | A quick montage of building Focuslings: "which one are you?" | M1 (works today) |
+| 5 | "I slipped" | Opening a blocked app and your Focusling sweating in front of the whole squad | Deep Focus (M8) |
 | 6 | Share card | The end-of-session card posted to a story, with the squad's invite code | M6 |
 
 **Steps**
@@ -270,10 +270,10 @@ from each platform's own library.
 Where the code and SPEC.md disagree, or a decision is still missing. Each one affects something in
 the launch drafts.
 
-1. **Name.** SPEC.md calls "Lockin" a working name and asks for `NAMES.md`, which doesn't exist.
+1. **Name.** The name is Focuslings (NAMES.md); check it is free before buying the domain.
    The availability check hasn't been done. (Owner)
 2. **Minimum age.** The audience is 15 to 25, and no minimum age is set anywhere. The drafts suggest
-   13. Get advice on Australia's social media minimum age of 16 (does Lockin count as an
+   13. Get advice on Australia's social media minimum age of 16 (does Focuslings count as an
    "age-restricted social media platform"?) and on the OAIC's Children's Online Privacy Code.
    Launching in the US or EU adds COPPA, state app store age laws and GDPR's ages of consent
    (13 to 16). (Owner)

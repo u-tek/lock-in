@@ -1,9 +1,9 @@
 import Model
 
-/// What a Lockling is doing. Every member state has its own pose (SPEC.md §1.3), so a squadmate
+/// What a Focusling is doing. Every member state has its own pose (SPEC.md §1.3), so a squadmate
 /// reads at a glance even at 20 points in the island, where colour alone wouldn't do.
 ///
-/// The shackle is the Lockling's hair: closed while it's locked in (focusing, paused), popped
+/// The shackle is the Focusling's hair: closed while it's locked in (focusing, paused), popped
 /// open when it isn't (a break, done, celebrating, left), and just ajar when it slipped.
 public enum CreaturePose: String, CaseIterable, Sendable {
     /// Not in a session: Home, onboarding, the paywall.
@@ -49,14 +49,14 @@ public enum CreaturePose: String, CaseIterable, Sendable {
     /// catalogue; the Live Activity labels members itself.
     var spokenName: String {
         switch self {
-        case .idle: "Lockling"
-        case .focusing: "Lockling, focusing"
-        case .onBreak: "Lockling, on a break"
-        case .paused: "Lockling, paused"
-        case .done: "Lockling, done"
-        case .left: "Lockling, left"
-        case .slipped: "Lockling, slipped"
-        case .celebrating: "Lockling, celebrating"
+        case .idle: "Focusling"
+        case .focusing: "Focusling, focusing"
+        case .onBreak: "Focusling, on a break"
+        case .paused: "Focusling, paused"
+        case .done: "Focusling, done"
+        case .left: "Focusling, left"
+        case .slipped: "Focusling, slipped"
+        case .celebrating: "Focusling, celebrating"
         }
     }
 }

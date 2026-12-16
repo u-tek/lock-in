@@ -6,7 +6,7 @@ import Paywall
 import Social
 import SwiftUI
 
-/// A new squad: your Lockling with the squad's egg, a name, and Create. Hitting the free plan's
+/// A new squad: your Focusling with the squad's egg, a name, and Create. Hitting the free plan's
 /// one squad opens the paywall (SPEC.md §2, paywall moment 2).
 struct NewSquadSheet: View {
     let squads: SquadsStore

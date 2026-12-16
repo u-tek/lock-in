@@ -4,7 +4,7 @@ import Foundation
 /// The apps, categories and websites the person chose to block, kept in the App Group so the
 /// extensions can shield them.
 ///
-/// The picker hands back a `FamilyActivitySelection` of opaque tokens: Lockin never learns which
+/// The picker hands back a `FamilyActivitySelection` of opaque tokens: Focuslings never learns which
 /// apps they are. Present it with SwiftUI's `.familyActivityPicker(isPresented:selection:)`
 /// (FamilyControls), starting from `load()`, then `save(_:)` what comes back and tell the
 /// controller (`DeepFocusController.selectionDidChange()`) so a running session picks it up.

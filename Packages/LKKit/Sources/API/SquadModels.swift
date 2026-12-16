@@ -26,7 +26,7 @@ public struct Squad: Codable, Hashable, Sendable, Identifiable {
     public var streak: SquadStreak
     /// The IANA time zone the squad's days and its Monday follow (M5); nil from an older server.
     public var tz: String?
-    /// Squad Boost (M7): a member has Lockin Plus, so any member can dress the pet
+    /// Squad Boost (M7): a member has Focuslings Plus, so any member can dress the pet
     /// (`pet.accessory`). False from an older server.
     public var boosted: Bool
 
@@ -122,12 +122,12 @@ public struct SquadMember: Codable, Hashable, Sendable, Identifiable {
         isBot = (try? container.decodeIfPresent(Bool.self, forKey: .isBot)) ?? false
     }
 
-    /// What to call them: their display name, else their handle, else "Lockling" (what the Live
+    /// What to call them: their display name, else their handle, else "Focusling" (what the Live
     /// Activity calls them too).
     public var name: String {
         if let displayName, !displayName.isEmpty { return displayName }
         if let handle, !handle.isEmpty { return handle }
-        return "Lockling"
+        return "Focusling"
     }
 
     public var avatar: AvatarCode {

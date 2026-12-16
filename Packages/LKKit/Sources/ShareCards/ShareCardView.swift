@@ -6,7 +6,7 @@ import SwiftUI
 /// A share card, drawn at its full size in points: 1080 × 1920 for a story, 1080 × 1080 for a
 /// square. `ShareCardRenderer` renders it at scale 1, so a point is a pixel.
 ///
-/// Made to be read small, on someone else's phone, in a second: the Locklings large, one huge
+/// Made to be read small, on someone else's phone, in a second: the Focuslings large, one huge
 /// number, short lines in heavy type, white on the brand's indigo. Fixed sizes, not Dynamic Type:
 /// it's a picture, the same for everyone who sees it. Always drawn dark, so system colours resolve
 /// the same way whatever the phone's appearance.
@@ -43,7 +43,7 @@ public struct ShareCardView: View {
 
 // MARK: - Layouts
 
-/// Top to bottom: the wordmark, the squad's name, the Locklings, the minutes, the streak and the
+/// Top to bottom: the wordmark, the squad's name, the Focuslings, the minutes, the streak and the
 /// pet, and the invitation.
 private struct StoryLayout: View {
     let card: ShareCard
@@ -73,7 +73,7 @@ private struct StoryLayout: View {
     }
 }
 
-/// The wordmark and the streak across the top, the Locklings beside the minutes, the invitation
+/// The wordmark and the streak across the top, the Focuslings beside the minutes, the invitation
 /// along the bottom.
 private struct SquareLayout: View {
     let card: ShareCard
@@ -122,7 +122,7 @@ private struct SquareLayout: View {
 // MARK: - Pieces
 
 /// The brand's indigo, deeper at the top and warming towards purple at the bottom, with a soft
-/// light where the Locklings stand.
+/// light where the Focuslings stand.
 private struct CardBackground: View {
     let kind: ShareCardKind
 
@@ -158,13 +158,13 @@ private struct Wordmark: View {
                 .foregroundStyle(LKColor.tint)
                 .frame(width: height, height: height)
                 .background(Color.white, in: RoundedRectangle(cornerRadius: height * 0.26, style: .continuous))
-            Text("Lockin")
+            Text("Focuslings")
                 .font(.system(size: height * 0.72, weight: .bold))
         }
     }
 }
 
-/// Your Lockling, or the squad's, each with a glow in its own colour; in a squad, their names
+/// Your Focusling, or the squad's, each with a glow in its own colour; in a squad, their names
 /// under them.
 private struct Lineup: View {
     enum Layout {
@@ -235,7 +235,7 @@ private struct Lineup: View {
     }
 }
 
-/// A Lockling on a glow of its own colour.
+/// A Focusling on a glow of its own colour.
 private struct LocklingWithGlow: View {
     let avatar: AvatarCode
     let pose: CreaturePose
@@ -323,7 +323,7 @@ private struct Badge<Content: View>: View {
     }
 }
 
-/// "Lock in with me on Lockin" and your friend code on a white capsule; without a code, where to
+/// "Lock in with me on Focuslings" and your friend code on a white capsule; without a code, where to
 /// find the app.
 private struct Invitation: View {
     enum Size {

@@ -91,7 +91,7 @@ describe("POST /squads", () => {
     }
     expect((await call(noor, "POST", "/squads", { name: 42 })).body.code).toBe("name_invalid");
     expect((await call(noor, "POST", "/squads", {})).body.code).toBe("name_invalid");
-    expect((await create(noor, "Lockin Official")).body.code).toBe("name_not_allowed");
+    expect((await create(noor, "Focuslings Official")).body.code).toBe("name_not_allowed");
     expect(app.count("SELECT count(*) FROM squads")).toBe(1);
   });
 
@@ -379,8 +379,8 @@ describe("GET /j/:code for a squad code", () => {
     const response = await app.request("GET", `/j/${code}`);
     expect(response.status).toBe(200);
     const text = await response.text();
-    expect(text).toContain("<h1>Join &#60;b&#62;&#34;Goblins&#34;&#60;/b&#62; on Lockin</h1>");
-    expect(text).toContain(`<a class="button" href="lockin://j/${code}">Open in Lockin</a>`);
+    expect(text).toContain("<h1>Join &#60;b&#62;&#34;Goblins&#34;&#60;/b&#62; on Focuslings</h1>");
+    expect(text).toContain(`<a class="button" href="lockin://j/${code}">Open in Focuslings</a>`);
     expect(text).toContain(`aria-label="Squad code ${code.split("").join(" ")}"`);
     expect(text).not.toMatch(/<b>|Ava/);
 

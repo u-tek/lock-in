@@ -65,10 +65,10 @@ public enum LKRadius {
     ]
 }
 
-/// The system's own springs under Lockin's names, for the app. Live Activities ignore animation
+/// The system's own springs under Focuslings' names, for the app. Live Activities ignore animation
 /// modifiers (only content transitions animate there, and nothing animates in Always-On), so none
 /// of this applies to the widget extension. System controls animate themselves; these are for
-/// Lockin's own views.
+/// Focuslings' own views.
 public enum LKMotion {
     /// Something answering a touch: quick, no overshoot to speak of.
     public static var press: Animation { .snappy }

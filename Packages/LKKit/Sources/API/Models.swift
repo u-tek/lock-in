@@ -7,7 +7,7 @@ import Model
 // as numbers, never `Date`, for the same reason as the Live Activity's payload: one format on
 // both sides, no date strategies to agree on. Each type has `Date` helpers for the views.
 
-/// A Lockin account: yours, from `/auth/apple`, `GET /me` and `PATCH /me`.
+/// A Focuslings account: yours, from `/auth/apple`, `GET /me` and `PATCH /me`.
 public struct User: Codable, Hashable, Sendable, Identifiable {
     public var id: String
     /// Nil until the person picks one: a new account goes to the handle picker first.
@@ -48,7 +48,7 @@ public struct User: Codable, Hashable, Sendable, Identifiable {
         plusUntil.map(UnixTime.date)
     }
 
-    /// Lockin Plus on the account, as the server counts it (M7): `plusUntil` is still ahead.
+    /// Focuslings Plus on the account, as the server counts it (M7): `plusUntil` is still ahead.
     /// Lifetime Plus is year 9999.
     public func hasPlus(at now: Date = Date()) -> Bool {
         guard let plusUntil, plusUntil.isFinite else { return false }
@@ -202,7 +202,7 @@ public struct DeviceRegistration: Codable, Hashable, Sendable {
     public var env: APNsEnvironment
     /// ActivityKit's push-to-start token, as hex (M4).
     public var pushToStartToken: String?
-    /// Live Activities are switched on for Lockin in Settings.
+    /// Live Activities are switched on for Focuslings in Settings.
     public var laEnabled: Bool
     /// "More frequent updates" is on in Settings.
     public var frequentPushes: Bool

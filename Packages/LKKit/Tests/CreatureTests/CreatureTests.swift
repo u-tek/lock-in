@@ -5,7 +5,7 @@ import SwiftUI
 import Testing
 @testable import Creature
 
-// The Lockling (docs/milestones/M1.md). The previews show how it looks; these pin what a picture
+// The Focusling (docs/milestones/M1.md). The previews show how it looks; these pin what a picture
 // can't be trusted to keep: every state has its own pose, the catalogue is a stable wire format,
 // unknown parts never trap, and the drawing stays inside its frame at every size.
 
@@ -33,7 +33,7 @@ private let sizes: [CGFloat] = [20, 22, 24, 27, 28, 34, 44, 52, 120]
         #expect(!poses.contains(.celebrating))
     }
 
-    /// The shackle is the Lockling's hair: closed while locked in, open when it isn't.
+    /// The shackle is the Focusling's hair: closed while locked in, open when it isn't.
     @Test func theShackleIsClosedOnlyWhileLockedIn() {
         for pose in CreaturePose.allCases {
             switch pose {

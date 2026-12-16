@@ -213,7 +213,7 @@ struct HandlePickerStep: View {
         Task {
             defer { isSaving = false }
             do {
-                // The Lockling on this phone goes with it, so friends see the right one.
+                // The Focusling on this phone goes with it, so friends see the right one.
                 try await account.setProfile(handle: handle, displayName: name, avatar: avatar)
             } catch let error as APIError {
                 switch error.code {

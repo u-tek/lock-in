@@ -1,6 +1,6 @@
 # Lockin — Product & Technical Spec
 
-> Working name. "Lock in" is slang for getting focused. Check App Store name and domain availability before launch (see `NAMES.md` once it exists).
+> The app is called **Focuslings** (16 Dec 2026, `NAMES.md`); its mascot is a **Focusling**. "Lockin" was the working name, and the code keeps it in type names, bundle IDs, the `lockin://` scheme and `LockinAttributes`. "Lock in" is still the slang the app is built around. Check App Store name and domain availability before launch.
 
 **One line:** Lock in with your friends — their live focus timers sit in your Dynamic Island and on your Lock Screen while you work, and your squad's shared pet only grows when everyone stays focused.
 

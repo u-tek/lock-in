@@ -36,7 +36,7 @@ struct RootView: View {
             } else {
                 OnboardingFlow(engine: engine, plus: plus) {
                     OnboardingState.markComplete()
-                    // The first Lockling is free to make: its parts are yours from now on (M5).
+                    // The first Focusling is free to make: its parts are yours from now on (M5).
                     social.shop.keepParts(of: engine.avatar)
                     hasOnboarded = true
                 }
@@ -68,7 +68,7 @@ struct RootView: View {
             await social.refreshSquads()
             await social.shop.refresh()
         }
-        // Friends see the Lockling on this phone: send it when signing in and whenever it changes.
+        // Friends see the Focusling on this phone: send it when signing in and whenever it changes.
         .onChange(of: account.state) { _, state in
             if state.isSignedIn {
                 syncAvatar()

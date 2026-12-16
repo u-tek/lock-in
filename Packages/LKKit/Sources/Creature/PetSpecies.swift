@@ -3,7 +3,7 @@ import SwiftUI
 
 /// The squad pet's species (`PetRules.species`), each an original little creature drawn in shapes
 /// by `PetView`. None of them is a padlock: a pet should never be mistaken for a squadmate's
-/// Lockling.
+/// Focusling.
 ///
 /// The names are a wire format (`Pet.k`, `squads.pet_species`), shared with the server through
 /// `fixtures/pet/rules.json`, so a species' name never changes and new ones go on the end.
@@ -68,7 +68,7 @@ public enum PetSpecies: String, CaseIterable, Sendable {
     }
 
     /// System colours only (design/SYSTEM.md), so each follows light and dark mode, and the
-    /// island draws the dark variant. Softer than the Locklings' and none of them indigo, so the
+    /// island draws the dark variant. Softer than the Focuslings' and none of them indigo, so the
     /// pet reads as the squad's rather than as one more member.
     var bodyColour: Color {
         switch self {

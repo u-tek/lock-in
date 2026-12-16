@@ -6,7 +6,7 @@ import Paywall
 import Social
 import SwiftUI
 
-/// The coin shop (docs/milestones/M5.md): Lockling items by part, each shown on your own Lockling,
+/// The coin shop (docs/milestones/M5.md): Focusling items by part, each shown on your own Focusling,
 /// priced in coins. A sheet from the coin count on Home.
 ///
 /// Tapping something you own puts it on; something for sale asks first, then buys it and puts it
@@ -17,7 +17,7 @@ struct ShopScreen: View {
     /// The balance signed in is the account's.
     @ObservedObject var account: AccountStore
     @ObservedObject var plus: PlusStore
-    /// Your Lockling, which wears what you pick.
+    /// Your Focusling, which wears what you pick.
     @Binding var avatar: AvatarCode
     let onDone: () -> Void
 
@@ -107,13 +107,13 @@ struct ShopScreen: View {
 
     // MARK: - Pieces
 
-    /// Your Lockling in what it's wearing, and your coins.
+    /// Your Focusling in what it's wearing, and your coins.
     private var header: some View {
         VStack(spacing: LKSpacing.m) {
             LocklingHero(avatar: avatar, pose: .idle, size: 96, backdrop: .halo)
                 .bump(on: avatar)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Your Lockling")
+                .accessibilityLabel("Your Focusling")
             CoinCount(coins: shop.coins)
                 .padding(.horizontal, LKSpacing.l)
                 .frame(minHeight: 36)
@@ -213,10 +213,10 @@ struct ShopScreen: View {
     }
 }
 
-/// One item: your Lockling wearing it, its name, and its price, or that it's yours.
+/// One item: your Focusling wearing it, its name, and its price, or that it's yours.
 private struct ItemTile: View {
     enum Status: Equatable {
-        /// On your Lockling now.
+        /// On your Focusling now.
         case wearing
         /// Yours: tap to put it on.
         case owned
@@ -236,7 +236,7 @@ private struct ItemTile: View {
             switch self {
             case .wearing: "Wearing"
             case .owned: "Owned"
-            case .plus: "Lockin Plus"
+            case .plus: "Focuslings Plus"
             case .buying: "Buying"
             case .forSale(let shortfall):
                 shortfall > 0 ? "\(price) coins, \(shortfall) more to earn" : "\(price) coins"
@@ -347,7 +347,7 @@ extension ShopPart {
         }
     }
 
-    /// The Lockling's choices for this part, as the Creature module draws them.
+    /// The Focusling's choices for this part, as the Creature module draws them.
     var creatureOptions: [CreatureOption] {
         switch self {
         case .body: CreatureCatalogue.bodies

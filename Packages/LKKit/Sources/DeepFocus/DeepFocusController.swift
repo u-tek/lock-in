@@ -88,7 +88,7 @@ public final class DeepFocusController: ObservableObject {
         publish(engine.currentState())
     }
 
-    /// Puts the shields right: down if the session ended while Lockin wasn't running, up (less any
+    /// Puts the shields right: down if the session ended while Focuslings wasn't running, up (less any
     /// grace) if it's still going.
     public func reconcile() {
         engine.sync(now: now())

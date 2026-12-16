@@ -6,7 +6,7 @@ import os
 /// Never log display names, squad names, push tokens or auth tokens: log counts, states and ids
 /// only. Mark an id `privacy: .public` only when it's a short session or member id, never a token.
 public enum Log {
-    private static let subsystem = Bundle.main.bundleIdentifier ?? "Lockin"
+    private static let subsystem = Bundle.main.bundleIdentifier ?? "Focuslings"
 
     public static let app = Logger(subsystem: subsystem, category: "app")
     /// Starting, updating and ending activities, and their push tokens arriving (not the tokens).

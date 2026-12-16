@@ -10,7 +10,7 @@ import Foundation
 /// reads the same in the app and the extension whatever versions they are. New fields go in as
 /// optionals, so an extension never fails to read a newer app's file.
 public struct WidgetData: Codable, Hashable, Sendable {
-    /// Your Lockling's code (`AvatarCode`).
+    /// Your Focusling's code (`AvatarCode`).
     public var avatar: String
     /// Focused today, solo and squad, in whole minutes.
     public var todayMinutes: Int
@@ -133,7 +133,7 @@ public struct WidgetData: Codable, Hashable, Sendable {
     /// Squads written: a free account has one, Plus three (SPEC.md §1.6).
     public static let maxSquads = 3
 
-    /// Nothing written yet: the default Lockling, no streak, no squads.
+    /// Nothing written yet: the default Focusling, no streak, no squads.
     public static let empty = WidgetData()
 
     public var avatarCode: AvatarCode {

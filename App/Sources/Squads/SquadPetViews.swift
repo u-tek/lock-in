@@ -44,7 +44,7 @@ enum PetNames {
 /// next stage. A boosted squad's (M7) wears its accessory and a "Boosted" badge.
 struct SquadPetCard: View {
     let pet: SquadPet
-    /// Squad Boost: someone in the squad has Lockin Plus.
+    /// Squad Boost: someone in the squad has Focuslings Plus.
     var boosted = false
 
     var body: some View {
@@ -107,7 +107,7 @@ struct SquadPetCard: View {
     }
 }
 
-/// "Boosted": Squad Boost is on (M7), because someone in the squad has Lockin Plus.
+/// "Boosted": Squad Boost is on (M7), because someone in the squad has Focuslings Plus.
 struct BoostedBadge: View {
     var body: some View {
         Label("Boosted", systemImage: "sparkles")
@@ -126,7 +126,7 @@ struct SquadStreakRow: View {
     let streak: SquadStreak
     /// The squad's zone, which says what today is.
     var timeZone: TimeZone = .current
-    /// You have Lockin Plus: your freezes left this month show.
+    /// You have Focuslings Plus: your freezes left this month show.
     var showsFreezes = false
     var now = Date()
 
@@ -275,7 +275,7 @@ struct TestBotLabel: View {
     }
 }
 
-/// One member's week: their place, their Lockling, their name and their minutes. Minutes show as
+/// One member's week: their place, their Focusling, their name and their minutes. Minutes show as
 /// a placeholder until the leaderboard has loaded. Demo Buddy, the test bot, is labelled as one and
 /// has no minutes: it's never on a leaderboard.
 struct LeaderboardRow: View {

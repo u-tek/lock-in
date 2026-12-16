@@ -2,7 +2,7 @@ import Core
 import Foundation
 import Model
 
-/// The Lockin API over HTTPS, as JSON (docs/milestones/M2.md, M3.md), and the live view of a
+/// The Focuslings API over HTTPS, as JSON (docs/milestones/M2.md, M3.md), and the live view of a
 /// session over a WebSocket (APIClient+Live.swift).
 ///
 /// A plain value: it holds nothing that changes except the token, which lives in its
@@ -155,7 +155,7 @@ public struct APIClient: LockinAPI {
         try await send(.post, ["squads", squadId, "demo-buddy", "lock-in"], as: SessionEnvelope.self).session
     }
 
-    // MARK: - Lockin Plus
+    // MARK: - Focuslings Plus
 
     public func refreshPlus() async throws -> User {
         try await send(.post, ["me", "plus", "refresh"], as: UserEnvelope.self).user

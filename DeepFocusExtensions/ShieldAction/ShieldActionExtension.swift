@@ -50,7 +50,7 @@ final class ShieldActionExtension: ShieldActionDelegate {
         case .secondaryButtonPressed:
             button = .secondary
         default:
-            // The secondary button's submenu items (iOS 26.4). Lockin's shield has no submenu.
+            // The secondary button's submenu items (iOS 26.4). Focuslings' shield has no submenu.
             return ShieldActionResponse.none
         }
         let encoded = try? JSONEncoder().encode(token)

@@ -1,6 +1,6 @@
 // ShareCards (M6, SPEC.md §1.7): the picture people post after a session. A 9:16 story and a 1:1
 // square, drawn in SwiftUI (`ShareCardView`) and rendered at 1080 pixels wide with `ImageRenderer`
-// (`ShareCardRenderer`), so the Locklings and the pet are the same shapes as everywhere else.
+// (`ShareCardRenderer`), so the Focuslings and the pet are the same shapes as everywhere else.
 //
 // Names: yours, and those of the squad that just finished together, nobody else's
 // (docs/milestones/M6.md). Nothing here touches the network.
@@ -23,9 +23,9 @@ public struct ShareCard: Hashable, Sendable {
         }
     }
 
-    /// Your Lockling.
+    /// Your Focusling.
     public var avatar: AvatarCode
-    /// What to call you under your Lockling in a squad's lineup. Nil: "You".
+    /// What to call you under your Focusling in a squad's lineup. Nil: "You".
     public var name: String?
     /// The squad that just finished together; nil for a solo session.
     public var squadName: String?
@@ -39,7 +39,7 @@ public struct ShareCard: Hashable, Sendable {
     public var pet: PetCode?
     /// The pet's mood, 0–3 (`PetMood`).
     public var petMood: Int
-    /// Your friend code, for "Lock in with me on Lockin".
+    /// Your friend code, for "Lock in with me on Focuslings".
     public var inviteCode: String?
 
     public init(
@@ -67,7 +67,7 @@ public struct ShareCard: Hashable, Sendable {
     /// A Plus squad is 6: you and five others.
     public static let maxLocklings = 6
 
-    /// The id your own Lockling has in `lineup`.
+    /// The id your own Focusling has in `lineup`.
     public static let youID = "you"
 
     /// It was a squad's session.
@@ -75,7 +75,7 @@ public struct ShareCard: Hashable, Sendable {
         squadName != nil || !squadmates.isEmpty
     }
 
-    /// The Locklings on the card: you first, then up to five squadmates.
+    /// The Focuslings on the card: you first, then up to five squadmates.
     public var lineup: [Member] {
         let you = Member(id: Self.youID, name: name.flatMap(Self.cleaned) ?? "You", avatar: avatar)
         return [you] + squadmates.prefix(Self.maxLocklings - 1)
@@ -111,7 +111,7 @@ public struct ShareCard: Hashable, Sendable {
     }
 
     /// The invitation along the bottom.
-    public static let inviteLine = "Lock in with me on Lockin"
+    public static let inviteLine = "Lock in with me on Focuslings"
 
     /// The friend code as it's printed: upper case, letters and digits only. Nil when there's
     /// nothing left to print.
@@ -123,7 +123,7 @@ public struct ShareCard: Hashable, Sendable {
         return code.isEmpty ? nil : code
     }
 
-    /// A name trimmed and kept short enough to sit under a Lockling.
+    /// A name trimmed and kept short enough to sit under a Focusling.
     private static func cleaned(_ name: String) -> String? {
         let trimmed = LiveActivityLimits.fittedName(name)
         return trimmed.isEmpty ? nil : trimmed

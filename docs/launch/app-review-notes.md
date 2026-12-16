@@ -12,7 +12,7 @@ ship first, or its line comes out of the notes.
 
 ```text
 WHAT LOCKIN IS
-Lockin is a focus timer for studying with friends. When a squad locks in, every member's live countdown shows in everyone's Dynamic Island and on their Lock Screen through one Live Activity, and the squad raises a shared pet that only grows when they all stay focused.
+Focuslings is a focus timer for studying with friends. When a squad locks in, every member's live countdown shows in everyone's Dynamic Island and on their Lock Screen through one Live Activity, and the squad raises a shared pet that only grows when they all stay focused.
 
 WHY IT'S NOT ANOTHER TIMER (4.3)
 The core feature is a multi-person Live Activity: your friends' timers, not just yours. Our server sends ActivityKit push updates to every member within seconds when someone joins, pauses, finishes or leaves. The creatures, pets and art are original. In StandBy, the squad fills the screen as a desk clock.
@@ -50,7 +50,7 @@ Check the length after filling it in. App Store Connect refuses notes over 4,000
 
 ## 2. Demo access
 
-**The approach.** Lockin signs in only with Sign in with Apple, so there's no username and password
+**The approach.** Focuslings signs in only with Sign in with Apple, so there's no username and password
 to hand over: the reviewer signs in with their own Apple Account. The social side needs other
 people, and a reviewer has only one phone, so **Demo Buddy** (section 3) plays the friend.
 
@@ -74,7 +74,7 @@ Live Activity can be seen with one phone. It's also how you test squads alone on
 
 | Area | Requirement |
 |---|---|
-| Identity | A server-side user named **Demo Buddy** (10 characters, within the Live Activity's 12-character `n`), handle `demobuddy`, id `DemoBuddy0`, with its own Lockling (`b2.c5.e4.h3`). Both words are already reserved in `fixtures/moderation/words.json`, so no real person can take or copy them. `server/migrations/0006_demo_buddy.sql` creates it (`users.is_bot = 1`, no Apple ID, so nobody can sign in as it) |
+| Identity | A server-side user named **Demo Buddy** (10 characters, within the Live Activity's 12-character `n`), handle `demobuddy`, id `DemoBuddy0`, with its own Focusling (`b2.c5.e4.h3`). Both words are already reserved in `fixtures/moderation/words.json`, so no real person can take or copy them. `server/migrations/0006_demo_buddy.sql` creates it (`users.is_bot = 1`, no Apple ID, so nobody can sign in as it) |
 | Labelled | Wherever the app lists squad members, Demo Buddy shows a "Test bot" label: `GET /squads` gives every member `isBot`, true for Demo Buddy. In the Live Activity, its name says enough |
 | Where it lives | Only in squads made by redeeming the **review code** (`POST /squads/join/<code>`, the usual Join with code). Each redemption creates a fresh private "Review Squad" with the redeemer (its owner) and Demo Buddy, so two reviewers never share one. A Review Squad doesn't count against the free squad limit, so App Review never meets the paywall on the way. The code never expires and works 10 times in any hour for everyone together (then 429 `rate_limited` with `retryAfter`). It's set by Worker variables, `DEMO_BUDDY_CODE` (a secret: 8 characters of the friend-code alphabet, the only codes the app accepts) and `DEMO_BUDDY_ENABLED` (`"true"`; anything else is the kill switch: the code is unknown, 404, the lock-in route is 404 and Demo Buddy stops joining rooms), so it can be changed for each submission (server/README.md, "Demo Buddy"). When the last person leaves a Review Squad it's deleted; Demo Buddy never keeps one or takes one over |
 | Never | Joins real squads, accepts or redeems friend codes (one naming it is 404), appears on any leaderboard, counts towards a streak, earns coins, or counts in analytics (no `events` rows; a room's end log counts it apart). Its minutes do feed the Review Squad's pet, and its finish can hatch the egg |
@@ -122,15 +122,15 @@ Background for the notes above. These are SPEC.md §4.4 and §5.7 and CLAUDE.md'
 - **Optional.** Notifications and Live Activities can both be switched off. The app explains what
   you'd be missing, with a button to Settings, and solo sessions still work.
 
-## 6. Lockin Plus (3.1.2)
+## 6. Focuslings Plus (3.1.2)
 
 **Products** (App Store Connect → Monetization). The IDs are fixed by `PlusPlan.productID`:
 
 | Product | Type | ID | Price (Australia) | Notes |
 |---|---|---|---|---|
-| Lockin Plus Monthly | Auto-renewable, 1 month | `<bundle id>.plus.monthly` | A$3.99 | Subscription group "Lockin Plus" |
-| Lockin Plus Yearly | Auto-renewable, 1 year | `<bundle id>.plus.yearly` | A$24.99 | Introductory offer: free, 1 week. The app shows "Try it free" only when the person is eligible |
-| Lockin Plus Lifetime | Non-consumable | `<bundle id>.plus.lifetime` | A$49.99 | One-time purchase |
+| Focuslings Plus Monthly | Auto-renewable, 1 month | `<bundle id>.plus.monthly` | A$3.99 | Subscription group "Focuslings Plus" |
+| Focuslings Plus Yearly | Auto-renewable, 1 year | `<bundle id>.plus.yearly` | A$24.99 | Introductory offer: free, 1 week. The app shows "Try it free" only when the person is eligible |
+| Focuslings Plus Lifetime | Non-consumable | `<bundle id>.plus.lifetime` | A$49.99 | One-time purchase |
 
 App Store prices include GST. Apple sets prices in other countries from the Australian price,
 unless you set them yourself.
@@ -204,11 +204,11 @@ and `Core/Analytics.swift`. Re-check it against the code at M9. The privacy mani
 
 **Data linked to you** (all only for signed-in users):
 
-| Apple data type | What it is in Lockin | Purpose |
+| Apple data type | What it is in Focuslings | Purpose |
 |---|---|---|
 | Contact Info → Name | Display name, and the name Apple shares at sign-in if the person allows it (used only as a suggestion) | App Functionality |
 | User Content → Other User Content | Handle, squad names, notes in reports | App Functionality |
-| Identifiers → User ID | Lockin user ID, Sign in with Apple identifier | App Functionality |
+| Identifiers → User ID | Focuslings user ID, Sign in with Apple identifier | App Functionality |
 | Identifiers → Device ID | APNs device, Live Activity and push-to-start tokens. Declared to be careful, because they're per-device | App Functionality |
 | Usage Data → Product Interaction | Focus sessions (times, minutes, states, slips), cheers, the server event log, coins | App Functionality, Analytics |
 | Purchases → Purchase History | Plus status (`users.plus_until`), and RevenueCat's records from M7 | App Functionality |

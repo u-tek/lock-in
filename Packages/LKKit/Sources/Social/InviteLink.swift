@@ -102,5 +102,5 @@ public struct InviteLink: Hashable, Sendable {
     }
 
     /// What goes out with the link.
-    public static let shareMessage = "Lock in with me on Lockin"
+    public static let shareMessage = "Lock in with me on Focuslings"
 }

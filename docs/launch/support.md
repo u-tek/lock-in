@@ -1,4 +1,4 @@
-# Lockin Support
+# Focuslings Support
 
 > **[OWNER: before publishing]** Fill in every `[OWNER: …]`, then delete this box. App Review
 > checks that this page has a way to contact you (Guidelines 1.2 and 1.5), so keep the email
@@ -6,29 +6,29 @@
 > URL goes into App Store Connect as the Support URL.
 
 **Need a hand?** Email [OWNER: support email, e.g. support@yourdomain]. We usually reply within
-[OWNER: e.g. 2 business days], and it's usually us, the people who make Lockin.
+[OWNER: e.g. 2 business days], and it's usually us, the people who make Focuslings.
 
-## What is Lockin?
+## What is Focuslings?
 
-Lockin is a focus timer you share with friends. Start a session and your timer sits in your
+Focuslings is a focus timer you share with friends. Start a session and your timer sits in your
 Dynamic Island and on your Lock Screen. When your squad locks in together, everyone's live timer
 shows up there too, so you can see who's still going without opening anything. Your squad raises
 a pet together, and it only grows when you all stay focused.
 
-Lockin needs an iPhone with iOS 18 or later. It works great solo, and you don't need an account
+Focuslings needs an iPhone with iOS 18 or later. It works great solo, and you don't need an account
 for that.
 
 ## Live Activities and the Dynamic Island
 
 ### My timer isn't showing in the Dynamic Island or on the Lock Screen
 
-1. Open the iPhone **Settings** app → **Lockin** → **Live Activities**, and turn it on.
+1. Open the iPhone **Settings** app → **Focuslings** → **Live Activities**, and turn it on.
 2. In **Settings → Face ID & Passcode** (or **Touch ID & Passcode**), under *Allow Access When
    Locked*, make sure **Live Activities** is on.
-3. Start a new session in Lockin. A session that was already running when you changed the setting
+3. Start a new session in Focuslings. A session that was already running when you changed the setting
    won't appear until you start another.
 
-If Live Activities are off, Lockin shows a reminder on the session screen with a button to take you
+If Live Activities are off, Focuslings shows a reminder on the session screen with a button to take you
 there.
 
 On iPhones without a Dynamic Island, your timer shows on the Lock Screen and as a banner at the top
@@ -39,11 +39,11 @@ of the screen instead. That's how iOS works for every app.
 Countdowns tick on your phone by themselves. Only changes, such as someone joining, pausing,
 finishing or leaving, come over the internet, usually within a few seconds. If those are slow:
 
-1. **Settings → Lockin → Live Activities → More Frequent Updates**: turn it on. This lets iOS
+1. **Settings → Focuslings → Live Activities → More Frequent Updates**: turn it on. This lets iOS
    deliver squad updates sooner.
-2. **Settings → Notifications → Lockin**: make sure notifications are allowed.
+2. **Settings → Notifications → Focuslings**: make sure notifications are allowed.
 3. Check you're online. Low Power Mode and a weak connection can delay updates.
-4. Open Lockin. While it's open, the app updates the timers straight from our server.
+4. Open Focuslings. While it's open, the app updates the timers straight from our server.
 
 iOS also limits how many updates any app can send in an hour. If your squad is very busy (lots of
 pausing and cheering), a few updates may arrive late. Timers always stay correct.
@@ -51,14 +51,14 @@ pausing and cheering), a few updates may arrive late. Timers always stay correct
 ### What's desk mode?
 
 Put your iPhone on a charger, on its side, and lock it. With StandBy turned on (**Settings →
-StandBy**), your Lockin session fills the screen like a desk clock: your timer, or your whole
+StandBy**), your Focuslings session fills the screen like a desk clock: your timer, or your whole
 squad's, big enough to see from across the room. If you only see a small bubble, tap it.
 
 ## Friends and squads
 
 ### How do I add friends?
 
-Open **Friends** in Lockin. You can:
+Open **Friends** in Focuslings. You can:
 
 - **share your code or link** with a friend (in a message, on social, wherever you like);
 - **show your QR code** for them to scan;
@@ -75,7 +75,7 @@ password or email.
 A squad is a small group that locks in together.
 
 - **Making one:** create a squad, give it a name and invite people with its code, link or QR code.
-- **Size:** a squad has 2 to 4 people, or up to 6 with Lockin Plus. You can be in 1 squad, or up to
+- **Size:** a squad has 2 to 4 people, or up to 6 with Focuslings Plus. You can be in 1 squad, or up to
   3 with Plus.
 - **Locking in together:** when someone starts a squad session, the others get a "locking in"
   notification and can join at any time while it's running. Everyone picks their own length. Each
@@ -87,17 +87,17 @@ A squad is a small group that locks in together.
 - **Streaks:** a day counts when at least half the squad finishes a session of 20 minutes or more.
 - **Leaderboard:** your squad's focused minutes for the week. It resets every Monday.
 
-If you end early or pause for too long, your Lockling shows it to the squad and the pet's mood dips
+If you end early or pause for too long, your Focusling shows it to the squad and the pet's mood dips
 a little. It's a nudge, not a punishment.
 
 ### Can I stop the "locking in" notifications?
 
 Yes. Open the squad and turn on **Mute**: you'll stop getting its "locking in" notifications, and
 you can still join its sessions. [OWNER: once quiet hours ship, add: "Quiet hours (10 pm to 7 am by
-default) keep things silent overnight. Change them in Settings."] You can also turn off Lockin's
-notifications completely in **Settings → Notifications → Lockin**.
+default) keep things silent overnight. Change them in Settings."] You can also turn off Focuslings'
+notifications completely in **Settings → Notifications → Focuslings**.
 
-## Lockin Plus
+## Focuslings Plus
 
 ### What does Plus include?
 
@@ -120,7 +120,7 @@ app before you buy. [OWNER: check these match App Store Connect.]
 ### How do I cancel?
 
 Apple manages Plus subscriptions. On your iPhone, open **Settings → [your name] → Subscriptions →
-Lockin Plus → Cancel Subscription**. Cancel at least 24 hours before the renewal date to avoid the
+Focuslings Plus → Cancel Subscription**. Cancel at least 24 hours before the renewal date to avoid the
 next charge. You keep Plus until the end of the period you've paid for. If you're on the free
 trial, cancel before it ends and you won't be charged.
 
@@ -128,7 +128,7 @@ Lifetime is a one-off purchase, so there's nothing to cancel.
 
 ### I bought Plus but the app doesn't show it
 
-Open Lockin → **Settings → Lockin Plus → Restore**. Use the same Apple Account you bought it
+Open Focuslings → **Settings → Focuslings Plus → Restore**. Use the same Apple Account you bought it
 with. Restoring is free.
 
 ### Can I get a refund?
@@ -140,11 +140,11 @@ Your rights under Australian Consumer Law aren't affected.
 
 ### How do I delete my account?
 
-In Lockin, go to **Settings → Account → Delete account**. This deletes your profile, friends,
-squad memberships, session history, coins and cosmetics from our server, and disconnects Lockin
+In Focuslings, go to **Settings → Account → Delete account**. This deletes your profile, friends,
+squad memberships, session history, coins and cosmetics from our server, and disconnects Focuslings
 from your Apple Account. Squads you made carry on for the other members. It can't be undone.
 
-**Deleting your account doesn't cancel Lockin Plus.** Cancel it in **Settings → [your name] →
+**Deleting your account doesn't cancel Focuslings Plus.** Cancel it in **Settings → [your name] →
 Subscriptions** first.
 
 More detail is in our [privacy policy](/privacy).

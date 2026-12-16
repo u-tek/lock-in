@@ -2,7 +2,7 @@ import Foundation
 import Model
 import SwiftUI
 
-/// One shape of a Lockling, in the order it's drawn: later layers sit on top.
+/// One shape of a Focusling, in the order it's drawn: later layers sit on top.
 struct LocklingLayer {
     let path: Path
     let paint: LocklingPaint
@@ -25,12 +25,12 @@ enum LocklingPaint: CaseIterable, Sendable {
     case beanie, beanieBand, pompom, headphones, headphonePads, cap, capBrim, petal, gold
 }
 
-/// Where everything in a Lockling sits, worked out from its parts, pose and size. Plain shapes
+/// Where everything in a Focusling sits, worked out from its parts, pose and size. Plain shapes
 /// only (paths, no images), so it draws in the widget extension, which has no network and no
 /// asset budget to spare, and scales to any size.
 ///
 /// Everything is a fraction of the frame (`pt`, `len`), so proportions hold from the island to
-/// the in-app hero. Below `detailFrom` points the Lockling drops what wouldn't read (hats,
+/// the in-app hero. Below `detailFrom` points the Focusling drops what wouldn't read (hats,
 /// accessories, cheeks, the highlight), thickens its lines and grows to fill the frame.
 ///
 /// The proportions were drawn and checked first in a Python prototype that mirrors this file, at
@@ -523,7 +523,7 @@ struct LocklingGeometry {
     }
 
     /// An open book held up in front, seen from behind: two covers either side of the spine and
-    /// the pages' edges along the top. The Lockling peeks over it.
+    /// the pages' edges along the top. The Focusling peeks over it.
     private func book() -> [LocklingLayer] {
         let face = self.face
         let top = face.eyeY + face.eyeRadius * 1.9

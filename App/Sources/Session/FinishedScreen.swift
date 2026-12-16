@@ -5,8 +5,8 @@ import SessionEngine
 import ShareCards
 import SwiftUI
 
-/// The end of a session: the Lockling celebrates, the coins land. After the very first one it
-/// also asks about friends (SPEC.md §1.1, step 5); after the first squad session, about Lockin
+/// The end of a session: the Focusling celebrates, the coins land. After the very first one it
+/// also asks about friends (SPEC.md §1.1, step 5); after the first squad session, about Focuslings
 /// Plus (SPEC.md §2, paywall moment 1). Never in the way of Done.
 struct FinishedScreen: View {
     let record: SessionRecord
@@ -91,7 +91,7 @@ struct FinishedScreen: View {
         }
     }
 
-    /// The Lockling with a couple of sparkles that bounce as the screen arrives.
+    /// The Focusling with a couple of sparkles that bounce as the screen arrives.
     private func celebration(size: CGFloat) -> some View {
         LocklingHero(avatar: avatar, pose: record.completed ? .celebrating : .done, size: size, backdrop: .halo)
             .overlay(alignment: .topTrailing) {
@@ -170,7 +170,7 @@ private struct PlusCard: View {
             }
             .accessibilityElement(children: .combine)
             Button(action: onPlus) {
-                Text("Get Lockin Plus")
+                Text("Get Focuslings Plus")
                     .font(LKFont.headline)
                     .frame(maxWidth: .infinity)
             }

@@ -28,7 +28,7 @@ enum StoreShot: Int, CaseIterable {
     case deskMode
     /// The squad's page: the pet, the streak and the week.
     case pet
-    /// Home, solo: your Lockling, coins and streak.
+    /// Home, solo: your Focusling, coins and streak.
     case solo
 
     /// `store.<n>`'s `<n>`.
@@ -53,7 +53,7 @@ enum StoreShot: Int, CaseIterable {
         case .lockScreen: "Your whole squad's timers, right on your Lock Screen."
         case .deskMode: "Stand your phone on its side while it charges."
         case .pet: "It grows with every minute you focus together."
-        case .solo: "Earn coins, keep a streak, dress up your Lockling."
+        case .solo: "Earn coins, keep a streak, dress up your Focusling."
         }
     }
 }

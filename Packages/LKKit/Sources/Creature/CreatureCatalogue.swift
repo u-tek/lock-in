@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// One choice for one part of a Lockling: a body, a colour, eyes or a hat.
+/// One choice for one part of a Focusling: a body, a colour, eyes or a hat.
 public struct CreatureOption: Identifiable, Hashable, Sendable {
     /// The number in the avatar code (`AvatarCode`): "b3" is body 3.
     public let id: Int
     public let name: String
-    /// A Lockin Plus cosmetic (SPEC.md §2). Everything else is free.
+    /// A Focuslings Plus cosmetic (SPEC.md §2). Everything else is free.
     public let isPlus: Bool
 
     public init(id: Int, name: String, isPlus: Bool = false) {
@@ -15,7 +15,7 @@ public struct CreatureOption: Identifiable, Hashable, Sendable {
     }
 }
 
-/// Every part a Lockling can wear, in avatar-code order. Ids run from 0 with no gaps, and 0 is
+/// Every part a Focusling can wear, in avatar-code order. Ids run from 0 with no gaps, and 0 is
 /// each part's free default.
 ///
 /// The ids are a wire format: other members' codes arrive in the Live Activity, so an option's id

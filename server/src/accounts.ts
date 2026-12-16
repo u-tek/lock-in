@@ -172,7 +172,7 @@ export async function patchMe(context: AuthedContext): Promise<Response> {
   }
   if (body.avatarCode !== undefined) {
     if (typeof body.avatarCode !== "string" || !AVATAR_CODE.test(body.avatarCode)) {
-      throw apiError(422, "avatar_invalid", "That Lockling can't be saved");
+      throw apiError(422, "avatar_invalid", "That Focusling can't be saved");
     }
     changes.avatarCode = body.avatarCode;
   }

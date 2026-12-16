@@ -19,7 +19,7 @@ public struct AppConfiguration: Sendable, Equatable {
     /// Shows the Developer menu (APNs spike, Live Activity Lab). On until launch, because the
     /// owner tests TestFlight builds and can't run debug builds from Xcode.
     public var developerToolsEnabled: Bool
-    /// RevenueCat's public API key for this app (`appl_…`, M7). Nil: Lockin Plus is sold through
+    /// RevenueCat's public API key for this app (`appl_…`, M7). Nil: Focuslings Plus is sold through
     /// StoreKit 2 directly, without RevenueCat.
     public var revenueCatAPIKey: String?
 

@@ -27,7 +27,7 @@ enum PetPaint: CaseIterable, Sendable {
 }
 
 /// Where everything in a squad pet sits, worked out from its species, stage, mood and size. Plain
-/// shapes only, like the Lockling's (`LocklingGeometry`), so it draws in the widget extension and
+/// shapes only, like the Focusling's (`LocklingGeometry`), so it draws in the widget extension and
 /// scales from the Live Activity's pet row to the app's squad card.
 ///
 /// Everything is a fraction of the frame (`pt`, `len`). The pet stands on the frame's floor and

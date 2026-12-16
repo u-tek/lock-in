@@ -2,7 +2,7 @@ import Creature
 import DesignSystem
 import SwiftUI
 
-/// Three friends locked in, as the expanded Dynamic Island shows a squad: the moment Lockin is
+/// Three friends locked in, as the expanded Dynamic Island shows a squad: the moment Focuslings is
 /// built around. Drawn by hand rather than with the Live Activity's views, so the pitch shows the
 /// friends and nothing else (no buttons, no pet).
 struct FriendsIsland: View {

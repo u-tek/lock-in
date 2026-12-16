@@ -2,7 +2,7 @@ import Core
 import Foundation
 import Model
 
-/// The Lockin API, one method per route in docs/milestones/M2.md and M3.md.
+/// The Focuslings API, one method per route in docs/milestones/M2.md and M3.md.
 ///
 /// `APIClient` is the real one. The account and friends stores take this protocol so tests and
 /// snapshots can hand them something that never touches the network.
@@ -77,7 +77,7 @@ public protocol LockinAPI: Sendable {
     /// §3). 404 `not_found` for a squad without Demo Buddy, 403 `not_member`.
     func askDemoBuddy(squadId: String) async throws -> SessionInfo
 
-    // MARK: Lockin Plus (M7)
+    // MARK: Focuslings Plus (M7)
 
     /// `POST /me/plus/refresh`: the server asks RevenueCat about the caller, after a purchase or a
     /// restore, and answers with the account (`plusUntil`). 503 `not_configured` / `try_again`.

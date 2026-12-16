@@ -39,7 +39,7 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: Lockin
+        CFBundleDisplayName: Focuslings
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
@@ -129,7 +129,7 @@ targets:
     info:
       path: Widgets/Info.plist
       properties:
-        CFBundleDisplayName: Lockin
+        CFBundleDisplayName: Focuslings
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LKAppGroupIdentifier: $(LK_APP_GROUP)
@@ -172,7 +172,7 @@ targets:
     info:
       path: DeepFocusExtensions/ShieldConfiguration/Info.plist
       properties:
-        CFBundleDisplayName: Lockin
+        CFBundleDisplayName: Focuslings
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LKAppGroupIdentifier: $(LK_APP_GROUP)
@@ -209,7 +209,7 @@ targets:
     info:
       path: DeepFocusExtensions/ShieldAction/Info.plist
       properties:
-        CFBundleDisplayName: Lockin
+        CFBundleDisplayName: Focuslings
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LKAppGroupIdentifier: $(LK_APP_GROUP)
@@ -246,7 +246,7 @@ targets:
     info:
       path: DeepFocusExtensions/ActivityMonitor/Info.plist
       properties:
-        CFBundleDisplayName: Lockin
+        CFBundleDisplayName: Focuslings
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LKAppGroupIdentifier: $(LK_APP_GROUP)

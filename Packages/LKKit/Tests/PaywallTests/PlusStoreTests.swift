@@ -91,7 +91,7 @@ import Testing
     }
 }
 
-/// Lockin Plus on the account (M7): `User.plusUntil` counts as much as this Apple Account's
+/// Focuslings Plus on the account (M7): `User.plusUntil` counts as much as this Apple Account's
 /// purchases. Without a RevenueCat key nothing here reaches RevenueCat or the App Store.
 @MainActor
 @Suite struct AccountPlusTests {

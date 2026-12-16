@@ -7,7 +7,7 @@ import SessionEngine
 import Social
 import SwiftUI
 
-/// Home: your Lockling, how long, and one button. Coins, Plus and Settings sit in a row across
+/// Home: your Focusling, how long, and one button. Coins, Plus and Settings sit in a row across
 /// the top; friends are a quiet row at the bottom. Once you're in a squad, a row of chips above
 /// the lengths picks who to lock in with: solo or a squad.
 struct HomeScreen: View {
@@ -188,7 +188,7 @@ struct HomeScreen: View {
         sheet = .friends
     }
 
-    /// The Lockling, as large as the screen allows: 200 points on most phones, less on an SE, and
+    /// The Focusling, as large as the screen allows: 200 points on most phones, less on an SE, and
     /// a little less again when the squad chips need the room.
     private func hero(height: CGFloat) -> some View {
         LocklingHero(
@@ -201,7 +201,7 @@ struct HomeScreen: View {
         .onTapGesture { pokes += 1 }
         .sensoryFeedback(.impact(weight: .light), trigger: pokes)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Your Lockling")
+        .accessibilityLabel("Your Focusling")
     }
 
     private var lockInButton: some View {
@@ -299,7 +299,7 @@ struct HomeScreen: View {
                     .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Lockin Plus")
+                .accessibilityLabel("Focuslings Plus")
             }
             Button {
                 sheet = .settings
@@ -358,7 +358,7 @@ private struct StatChip: View {
     }
 }
 
-/// 25, 50 and 90 minutes, and a custom length (Lockin Plus): four big tiles.
+/// 25, 50 and 90 minutes, and a custom length (Focuslings Plus): four big tiles.
 private struct DurationPicker: View {
     @Binding var minutes: Int
     let isPlus: Bool
@@ -404,7 +404,7 @@ private struct DurationPicker: View {
             }
         }
         .accessibilityLabel(isCustom ? "\(minutes) minutes" : "Custom length")
-        .accessibilityValue(isPlus ? Text("") : Text("Lockin Plus"))
+        .accessibilityValue(isPlus ? Text("") : Text("Focuslings Plus"))
     }
 }
 
@@ -439,7 +439,7 @@ private struct DurationTile<Content: View>: View {
     }
 }
 
-/// Lockin Plus: any length from 5 minutes to the 4-hour cap, in fives. Done sets it on Home's
+/// Focuslings Plus: any length from 5 minutes to the 4-hour cap, in fives. Done sets it on Home's
 /// picker, and Lock in starts a session that long (snapshots: `home.custom`).
 struct CustomLengthSheet: View {
     @Binding var minutes: Int

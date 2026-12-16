@@ -132,7 +132,7 @@ public struct LiveActivityPresentation: Hashable, Sendable {
 // MARK: - Member
 
 extension LiveActivityPresentation {
-    /// One squad member as drawn: their Lockling in the pose for their state, a name and a
+    /// One squad member as drawn: their Focusling in the pose for their state, a name and a
     /// countdown.
     public struct Member: Hashable, Sendable, Identifiable {
         public let id: String
@@ -141,7 +141,7 @@ extension LiveActivityPresentation {
         /// A state from a newer server reads as `.focusing` (see `Member.state` in Model).
         public let state: MemberState
         public let tone: LKMemberTone
-        /// Their Lockling's parts. Parts this version can't draw come out as the defaults.
+        /// Their Focusling's parts. Parts this version can't draw come out as the defaults.
         public let avatar: AvatarCode
         public let isMe: Bool
         public let countdown: Countdown

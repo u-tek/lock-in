@@ -6,7 +6,7 @@ import SessionEngine
 import SwiftUI
 import UserNotifications
 
-/// The first run (SPEC.md §1.1): the pitch, your Lockling, notifications, then a first 25-minute
+/// The first run (SPEC.md §1.1): the pitch, your Focusling, notifications, then a first 25-minute
 /// lock-in. One idea per page and almost no words; the button at the bottom always moves on.
 struct OnboardingFlow: View {
     enum Step: Int, CaseIterable {

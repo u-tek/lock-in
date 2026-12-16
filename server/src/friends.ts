@@ -154,7 +154,7 @@ export async function listBlocks(context: AuthedContext): Promise<Response> {
 export async function blockUser(context: AuthedContext): Promise<Response> {
   const body = await readObject(context.request);
   const userId = body.userId;
-  const notFound = () => apiError(404, "user_not_found", "That person isn't on Lockin any more.");
+  const notFound = () => apiError(404, "user_not_found", "That person isn't on Focuslings any more.");
   if (!isShortID(userId)) throw notFound();
   if (userId === context.user.id) throw new HttpError(400, "You can't block yourself");
   if ((await context.db.userById(userId)) === null) throw notFound();
@@ -193,7 +193,7 @@ export async function fileReport(context: AuthedContext): Promise<Response> {
     if ([...trimmed].length > MAX_REPORT_NOTE_LENGTH) throw invalid(`note must be at most ${MAX_REPORT_NOTE_LENGTH} characters`);
     note = trimmed.length > 0 ? trimmed : null;
   }
-  if ((await context.db.userById(userId)) === null) throw invalid("That person isn't on Lockin any more");
+  if ((await context.db.userById(userId)) === null) throw invalid("That person isn't on Focuslings any more");
 
   await context.db.insertReport({ id: newShortID(context.random), reporterId: context.user.id, targetUserId: userId, reason, note, now: context.now });
   // The reason is one of four words; nothing about who.

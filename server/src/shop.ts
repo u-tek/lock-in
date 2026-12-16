@@ -1,11 +1,11 @@
-// The coin shop (docs/milestones/M5.md): Lockling cosmetics bought with coins earned focusing.
+// The coin shop (docs/milestones/M5.md): Focusling cosmetics bought with coins earned focusing.
 //
 //   GET  /shop             -> { items: [ShopItem] }
 //   POST /shop/buy         { itemId } -> { coins, owned: [itemId] }
 //   GET  /me/cosmetics     -> { owned: [itemId] }
 //
 // The catalogue is fixtures/shop/catalogue.json, shared with the app: every option of each part of a
-// Lockling (body, colour, eyes, hat) but the free default, option 0, which everyone owns and which
+// Focusling (body, colour, eyes, hat) but the free default, option 0, which everyone owns and which
 // isn't listed. Plus items (SPEC.md §2) cost nothing and aren't bought: they're yours while Plus is.
 // An item's id is `<part>.<option>`, the option being the number in the avatar code: "hat.3" is
 // "h3" in "b0.c0.e0.h3".
@@ -14,7 +14,7 @@
 // item while you have Plus.
 //
 // M7: part `pet` is the squad pet's accessories (`pet.1` scarf … `pet.6` star clip), all Plus. They
-// aren't worn by your Lockling and aren't in `owned`: Squad Boost unlocks them for a whole squad
+// aren't worn by your Focusling and aren't in `owned`: Squad Boost unlocks them for a whole squad
 // (PATCH /squads/:id/pet, src/squads.ts).
 
 import catalogue from "../../fixtures/shop/catalogue.json";
@@ -65,7 +65,7 @@ export function avatarItemIds(code: string): Map<ShopPart, string> {
 
 /**
  * What the user can wear beyond the defaults, in catalogue order: bought or imported, and Plus
- * items while Plus lasts. The pet's accessories aren't worn by a Lockling, so they're never here.
+ * items while Plus lasts. The pet's accessories aren't worn by a Focusling, so they're never here.
  */
 export async function ownedItems(context: Context, user: Pick<UserRow, "id" | "plus_until">): Promise<string[]> {
   const bought = new Set(await context.db.cosmeticsOf(user.id));
@@ -87,7 +87,7 @@ export async function checkAvatarOwnership(context: AuthedContext, code: string)
   const missing = changes.find((itemId) => !owned.has(itemId));
   if (missing !== undefined) {
     const item = shopItem(missing);
-    const message = item?.plus === true ? "That's a Lockin Plus item" : "You don't own that item yet";
+    const message = item?.plus === true ? "That's a Focuslings Plus item" : "You don't own that item yet";
     throw apiError(403, "item_not_owned", message, { itemId: missing });
   }
 }
@@ -112,7 +112,7 @@ export async function buyItem(context: AuthedContext): Promise<Response> {
 
   if (item.plus) {
     if (hasPlus(user, now)) throw alreadyOwned();
-    throw apiError(402, "plus_required", "That's a Lockin Plus item");
+    throw apiError(402, "plus_required", "That's a Focuslings Plus item");
   }
   if ((await db.cosmeticsOf(user.id)).includes(item.id)) throw alreadyOwned();
   if (user.coins < item.price) throw notEnoughCoins();

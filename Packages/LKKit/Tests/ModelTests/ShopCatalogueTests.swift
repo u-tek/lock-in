@@ -19,8 +19,8 @@ enum ShopCatalogueFixture {
         throw Fixture.NotFound(description: "No fixtures/shop/catalogue.json above \(#filePath)")
     }
 
-    /// The Lockling items. The file also lists the squad pet's accessories (part `pet`, M7's
-    /// Squad Boost), which belong to a squad rather than a Lockling: `ShopCatalogue` leaves them
+    /// The Focusling items. The file also lists the squad pet's accessories (part `pet`, M7's
+    /// Squad Boost), which belong to a squad rather than a Focusling: `ShopCatalogue` leaves them
     /// out, and so does this.
     static func items() throws -> [ShopItem] {
         try JSONDecoder().decode([ShopItem].self, from: JSONSerialization.data(withJSONObject: locklingItems()))

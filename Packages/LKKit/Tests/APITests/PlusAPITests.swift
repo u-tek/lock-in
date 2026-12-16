@@ -4,7 +4,7 @@ import Model
 import Testing
 @testable import API
 
-// Lockin Plus on the API (docs/milestones/M7.md, "As built (server)"): Squad Boost, streak
+// Focuslings Plus on the API (docs/milestones/M7.md, "As built (server)"): Squad Boost, streak
 // freezes, Demo Buddy's label and button, and `POST /me/plus/refresh`. JSON shaped exactly like
 // `squadView` in server/src/squads.ts and `SquadStreak` in server/src/progress.ts.
 
@@ -171,7 +171,7 @@ extension Sample {
         let boost = APIError(status: 402, body: Data(#"{"error":"Squad Boost needs Plus","code":"plus_required","limit":"boost"}"#.utf8))
         #expect(boost.code == .plusRequired)
         #expect(boost.plusLimit == "boost")
-        #expect(boost.errorDescription?.contains("Lockin Plus") == true)
+        #expect(boost.errorDescription?.contains("Focuslings Plus") == true)
 
         let invalid = APIError(status: 422, body: Data(#"{"error":"nope","code":"accessory_invalid"}"#.utf8))
         #expect(invalid.code == .accessoryInvalid)

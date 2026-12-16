@@ -330,7 +330,7 @@ private func range(_ member: WireMember) -> ClosedRange<Date> {
     }
 
     @Test func theSendersNameIsTheOneTheRowShows() throws {
-        // Fitted to the wire limit, or "Someone" when blank, as under their Lockling.
+        // Fitted to the wire limit, or "Someone" when blank, as under their Focusling.
         let long = squad(
             [wire("me", .focusing), wire("ava", .onBreak, name: "Bartholomew-Jones")],
             cheer: WireCheer(f: "ava", t: "me", k: 0, at: t)

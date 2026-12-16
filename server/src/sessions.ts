@@ -28,7 +28,7 @@ import { type PushToStartTarget, parsePushToStart, sendPushToStart } from "./pus
 import { type Joined, ROOM_SESSION_HEADER, ROOM_USER_HEADER, type RoomProfile, plannedMinutes } from "./room.ts";
 
 /** What a member is called in the Live Activity when they haven't picked a name. */
-export const FALLBACK_MEMBER_NAME = "Lockling";
+export const FALLBACK_MEMBER_NAME = "Focusling";
 
 const ROOM_ORIGIN = "https://room";
 
@@ -53,7 +53,7 @@ export function callRoom(env: Env, sessionId: string, userId: string, action: st
   return roomStub(env, sessionId).fetch(new Request(`${ROOM_ORIGIN}/${action}`, init));
 }
 
-/** The member as the Live Activity shows them: their name (or handle, or "Lockling") and Lockling. */
+/** The member as the Live Activity shows them: their name (or handle, or "Focusling") and Focusling. */
 export function memberProfile(user: UserRow): RoomProfile {
   let name = user.display_name ?? user.handle ?? FALLBACK_MEMBER_NAME;
   if (textLength(name) > MAX_NAME_LENGTH) name = [...name].slice(0, MAX_NAME_LENGTH).join("");

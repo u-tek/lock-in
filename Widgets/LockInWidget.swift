@@ -14,7 +14,7 @@ struct LockInWidget: Widget {
             LockInEntryView(entry: entry)
         }
         .configurationDisplayName("Lock in")
-        .description("Start a 25-minute session without opening Lockin, and watch it count down.")
+        .description("Start a 25-minute session without opening Focuslings, and watch it count down.")
         .supportedFamilies([.systemSmall])
     }
 }

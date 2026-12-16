@@ -5,7 +5,7 @@ import Model
 import StoreKit
 import SwiftUI
 
-/// Lockin Plus: your Lockling in a crown, what Plus adds, three plans and one button.
+/// Focuslings Plus: your Focusling in a crown, what Plus adds, three plans and one button.
 ///
 /// Short on purpose: five lines of features, no paragraphs. Present it as a sheet; `onClose` runs
 /// when the person closes it, and after a purchase or restore that unlocks Plus.
@@ -64,7 +64,7 @@ public struct PaywallView: View {
         .alert("Nothing to restore", isPresented: $showsNothingToRestore) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("This Apple Account hasn't bought Lockin Plus.")
+            Text("This Apple Account hasn't bought Focuslings Plus.")
         }
         .task { [store] in
             // Again here in case the launch-time load was offline.
@@ -93,10 +93,10 @@ public struct PaywallView: View {
                 }
                 .padding(.bottom, LKSpacing.s)
                 .accessibilityHidden(true)
-            Text("Lockin Plus")
+            Text("Focuslings Plus")
                 .font(.largeTitle)
                 .fontWeight(.bold)
-            Text(store.isPlus ? "You're on Plus. Thanks for backing Lockin." : "More squad, more style, more focus.")
+            Text(store.isPlus ? "You're on Plus. Thanks for backing Focuslings." : "More squad, more style, more focus.")
                 .font(.body)
                 .foregroundStyle(.secondary)
         }

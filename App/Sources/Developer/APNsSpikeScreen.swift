@@ -108,9 +108,9 @@ struct APNsSpikeScreen: View {
         Section {
             Label {
                 VStack(alignment: .leading, spacing: LKSpacing.xxs) {
-                    Text("Live Activities are off for Lockin")
+                    Text("Live Activities are off for Focuslings")
                         .font(LKFont.headline)
-                    Text("Turn them on in Settings › Lockin › Live Activities, then come back. Nothing can show in the Dynamic Island until then.")
+                    Text("Turn them on in Settings › Focuslings › Live Activities, then come back. Nothing can show in the Dynamic Island until then.")
                         .font(LKFont.subheadline)
                         .foregroundStyle(LKColor.textSecondary)
                 }
@@ -196,7 +196,7 @@ struct APNsSpikeScreen: View {
         } header: {
             Text("How to run it")
         } footer: {
-            Text("TestFlight builds must say production. If iOS closes Lockin in the background, opening it again ends the old activity: start a new one and copy again. After the end scenario, start a new one too.")
+            Text("TestFlight builds must say production. If iOS closes Focuslings in the background, opening it again ends the old activity: start a new one and copy again. After the end scenario, start a new one too.")
         }
     }
 }

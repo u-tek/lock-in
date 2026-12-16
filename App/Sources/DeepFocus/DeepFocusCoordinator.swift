@@ -10,10 +10,10 @@ import SessionEngine
 /// - Shields go up when a session runs, for someone with Plus who has Deep Focus on and Screen
 ///   Time approved; they come down for a pause and go back up after it; they're lifted when the
 ///   session finishes or any of those stops being true.
-/// - The shield shows the person's Lockling, so it's stored whenever it changes.
+/// - The shield shows the person's Focusling, so it's stored whenever it changes.
 /// - At launch and on every return to the foreground (`didBecomeActive()`), Screen Time's status
 ///   is read again, the shields are put right, and the slips recorded by "Open anyway" while
-///   Lockin wasn't running are collected. A slip in the squad session running now goes to the
+///   Focuslings wasn't running are collected. A slip in the squad session running now goes to the
 ///   room (`SessionEngine.slip()`), once per batch; any other is moot by now and dropped.
 @MainActor
 final class DeepFocusCoordinator {
@@ -34,7 +34,7 @@ final class DeepFocusCoordinator {
     }
 
     /// Launch and every return to the foreground: Screen Time may have been switched off in
-    /// Settings, the session may have ended while Lockin wasn't running, and the shield may have
+    /// Settings, the session may have ended while Focuslings wasn't running, and the shield may have
     /// recorded slips.
     func didBecomeActive() {
         models.authorization.refresh()

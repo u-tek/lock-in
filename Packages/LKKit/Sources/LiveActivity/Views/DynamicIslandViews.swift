@@ -14,7 +14,7 @@ import SwiftUI
 // sits snug against the camera; compact content as narrow as it can be; everything the expanded
 // island shows wrapped close round the camera.
 
-/// Compact, left of the camera: your Lockling, in your state's pose.
+/// Compact, left of the camera: your Focusling, in your state's pose.
 public struct CompactLeadingView: View {
     private let presentation: LiveActivityPresentation
 
@@ -70,7 +70,7 @@ public struct CompactTrailingView: View {
     }
 }
 
-/// Minimal, when several apps' activities share the island: your Lockling and nothing else. The
+/// Minimal, when several apps' activities share the island: your Focusling and nothing else. The
 /// system centres it.
 public struct MinimalView: View {
     private let presentation: LiveActivityPresentation
@@ -85,7 +85,7 @@ public struct MinimalView: View {
     }
 }
 
-/// Expanded, left of the camera: your Lockling, larger.
+/// Expanded, left of the camera: your Focusling, larger.
 public struct ExpandedLeadingView: View {
     private let presentation: LiveActivityPresentation
 
@@ -100,7 +100,7 @@ public struct ExpandedLeadingView: View {
 }
 
 /// Expanded, right of the camera: your countdown, large, in your state's colour. Its top lines up
-/// with the Lockling's beside the other side of the camera.
+/// with the Focusling's beside the other side of the camera.
 public struct ExpandedTrailingView: View {
     private let presentation: LiveActivityPresentation
 
@@ -124,7 +124,7 @@ public struct ExpandedTrailingView: View {
 /// Expanded, under the camera: the squad name, or for a solo session what you're doing ("Locked
 /// in"). One line. While a cheer for you is in, that line says who sent it instead ("Noor cheered
 /// you on", behind the cheer's symbol), in the same type, so the island keeps its height. The
-/// region is about 200 points wide between your Lockling and your time, so the words shrink a
+/// region is about 200 points wide between your Focusling and your time, so the words shrink a
 /// little before a long name is cut short.
 public struct ExpandedCenterView: View {
     private let presentation: LiveActivityPresentation
@@ -150,12 +150,12 @@ public struct ExpandedCenterView: View {
 }
 
 /// Expanded, along the bottom. Solo: Pause or Resume, and End, sharing the width. Squad: up to
-/// four squadmates as Locklings with their names and times, in equal columns so the row is evenly
+/// four squadmates as Focuslings with their names and times, in equal columns so the row is evenly
 /// spaced whoever is in it; anyone past four is on the Lock Screen rather than squeezed in as
 /// "+2". Nothing at all once a solo session is over, so the island shrinks to fit.
 ///
-/// The squad row is about 64 points tall (Lockling 30 + 2 + name 14.3 + countdown 18) and the
-/// buttons about 34, which with the 44-point Lockling above keeps the island well inside its 160.
+/// The squad row is about 64 points tall (Focusling 30 + 2 + name 14.3 + countdown 18) and the
+/// buttons about 34, which with the 44-point Focusling above keeps the island well inside its 160.
 /// Text stays at the default size or under (`islandAppearance()`), so those numbers hold.
 public struct ExpandedBottomView: View {
     private let presentation: LiveActivityPresentation
@@ -182,8 +182,8 @@ public struct ExpandedBottomView: View {
     }
 }
 
-/// You at island size: your Lockling, a fixed square so the compact and minimal presentations
-/// never push the island wider or taller. A plain Lockling before anyone's in the content-state.
+/// You at island size: your Focusling, a fixed square so the compact and minimal presentations
+/// never push the island wider or taller. A plain Focusling before anyone's in the content-state.
 private struct IslandCreature: View {
     let member: LiveActivityPresentation.Member?
     var size: CGFloat = ActivityMetrics.islandCreature
@@ -194,7 +194,7 @@ private struct IslandCreature: View {
         } else {
             CreatureView(avatar: .default, pose: .idle, size: size)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Lockin")
+                .accessibilityLabel("Focuslings")
         }
     }
 }

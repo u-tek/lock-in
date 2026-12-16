@@ -90,7 +90,7 @@ import Testing
             try await squads.create(name: String(repeating: "x", count: 21))
         }
         await #expect(throws: APIError.server(status: 422, code: .nameNotAllowed, message: nil)) {
-            try await squads.create(name: "Lockin Official")
+            try await squads.create(name: "Focuslings Official")
         }
         // Twenty is fine for a squad, though not for a person.
         _ = try await squads.create(name: String(repeating: "x", count: 20))

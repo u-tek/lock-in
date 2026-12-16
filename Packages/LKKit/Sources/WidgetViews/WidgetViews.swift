@@ -7,7 +7,7 @@
 // the Control Center control) and passes in what it reads from the system: the family, the
 // rendering mode, the entry's date.
 //
-// Widget rules, the Live Activity's in short: no network, no images (Locklings and pets are
+// Widget rules, the Live Activity's in short: no network, no images (Focuslings and pets are
 // shapes), no animation (the system ignores it), countdowns with `Text(timerInterval:)`, and
 // accessory families drawn for one colour.
 
@@ -16,9 +16,9 @@ import Model
 
 /// The widgets' kinds. A kind is what a placed widget remembers: never rename one.
 public enum WidgetKind {
-    /// The squad pet and its streak; your Lockling and your streak with no squad.
+    /// The squad pet and its streak; your Focusling and your streak with no squad.
     public static let squadPet = "SquadPet"
-    /// Your Lockling and a Lock in button; the countdown while a session runs.
+    /// Your Focusling and a Lock in button; the countdown while a session runs.
     public static let lockIn = "LockIn"
     /// The Control Center control that starts a session.
     public static let lockInControl = "LockInControl"

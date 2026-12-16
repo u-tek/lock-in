@@ -10,7 +10,7 @@ import SwiftUI
 /// link), muting "locking in" alerts, and leaving. Pushed from the Friends screen, or shown in a
 /// sheet from Home's squad picker and pet.
 ///
-/// M7: a boosted squad's pet (someone in it has Lockin Plus) wears what any member picks; without
+/// M7: a boosted squad's pet (someone in it has Focuslings Plus) wears what any member picks; without
 /// the boost, picking one opens the paywall (SPEC.md §2, paywall moment 3). The streak shows the
 /// days freezes filled. A Review Squad has Demo Buddy, labelled "Test bot", and a button to ask
 /// it to lock in.
@@ -92,7 +92,7 @@ struct SquadDetailScreen: View {
                 Text("Streak")
             } footer: {
                 if plus.isPlus {
-                    Text("A streak freeze fills a day the squad missed, so the streak carries on. Lockin Plus gives you 2 a month.")
+                    Text("A streak freeze fills a day the squad missed, so the streak carries on. Focuslings Plus gives you 2 a month.")
                 }
             }
             if squad.hasBot {
@@ -257,7 +257,7 @@ struct SquadDetailScreen: View {
         } footer: {
             Text(squad.boosted
                 ? "Anyone in the squad can pick. Everyone sees it, in the Live Activity too."
-                : "Squad Boost: when anyone in the squad has Lockin Plus, your pet can dress up.")
+                : "Squad Boost: when anyone in the squad has Focuslings Plus, your pet can dress up.")
         }
     }
 
@@ -354,8 +354,8 @@ struct SquadDetailScreen: View {
             if let invite {
                 ShareLink(
                     item: InviteLink.shareURL(for: invite),
-                    subject: Text("Lockin"),
-                    message: Text("Lock in with \(squad.name) on Lockin")
+                    subject: Text("Focuslings"),
+                    message: Text("Lock in with \(squad.name) on Focuslings")
                 ) {
                     Label("Invite to \(squad.name)", systemImage: "square.and.arrow.up")
                 }
@@ -475,7 +475,7 @@ private struct AccessoryTile: View {
         }
         .buttonStyle(TileButtonStyle())
         .accessibilityLabel(Text(title))
-        .accessibilityValue(isLocked ? Text("Lockin Plus") : Text(""))
+        .accessibilityValue(isLocked ? Text("Focuslings Plus") : Text(""))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

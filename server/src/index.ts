@@ -1,4 +1,4 @@
-// The Lockin API (Cloudflare Worker).
+// The Focuslings API (Cloudflare Worker).
 //
 //   GET    /health                 -> {"ok": true, "environment": "development"}
 //   POST   /admin/push-test        sends a made-up squad to one Live Activity: the M0 APNs spike

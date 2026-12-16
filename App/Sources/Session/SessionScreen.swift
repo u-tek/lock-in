@@ -6,11 +6,11 @@ import SessionEngine
 import SwiftUI
 import UIKit
 
-/// The session: your Lockling hard at work inside a ring that fills as the time runs, a big
+/// The session: your Focusling hard at work inside a ring that fills as the time runs, a big
 /// countdown, and Pause and End. The countdown is `Text(timerInterval:)`, so it ticks by itself.
 ///
 /// In a squad session your squadmates sit in a row above, each with their own countdown. Tap one
-/// to cheer them on; a cheer sent to you pops up over your Lockling.
+/// to cheer them on; a cheer sent to you pops up over your Focusling.
 struct SessionScreen: View {
     @ObservedObject var engine: SessionEngine
     let clock: SessionClock
@@ -108,7 +108,7 @@ struct SessionScreen: View {
 
     // MARK: - Squad
 
-    /// The squad's name over everyone else's Lockling and timer.
+    /// The squad's name over everyone else's Focusling and timer.
     private func squadHeader(_ squad: SquadSessionInfo) -> some View {
         VStack(spacing: LKSpacing.m) {
             if let name = squad.name {
@@ -190,7 +190,7 @@ struct SessionScreen: View {
                 .padding(.vertical, LKSpacing.s)
                 .background(.regularMaterial, in: Capsule())
         } else if squad == nil, engine.stats.completedSessions == 0 {
-            Label("Lock your phone — your Lockling is on the Lock Screen.", systemImage: "lock.iphone")
+            Label("Lock your phone — your Focusling is on the Lock Screen.", systemImage: "lock.iphone")
                 .font(LKFont.footnote.weight(.medium))
                 .foregroundStyle(LKColor.textSecondary)
                 .multilineTextAlignment(.center)

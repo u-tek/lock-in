@@ -21,7 +21,7 @@ struct SquadPetWidget: Widget {
             SquadPetEntryView(entry: entry)
         }
         .configurationDisplayName("Squad pet")
-        .description("Your squad's pet and streak. With no squad yet, your Lockling and your own streak.")
+        .description("Your squad's pet and streak. With no squad yet, your Focusling and your own streak.")
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular])
     }
 }

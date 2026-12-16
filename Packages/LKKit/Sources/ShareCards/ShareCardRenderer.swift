@@ -49,7 +49,7 @@ public struct ShareCardImage: Transferable, Sendable {
         DataRepresentation(exportedContentType: .png) { image in
             try await image.png()
         }
-        .suggestedFileName("Lockin.png")
+        .suggestedFileName("Focuslings.png")
     }
 
     /// The card as a PNG.

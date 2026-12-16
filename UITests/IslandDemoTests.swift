@@ -68,7 +68,7 @@ final class IslandDemoTests: XCTestCase {
         save("4-island-cheer")
 
         // The Lock Screen: lock, then wake. The first activity asks whether to allow Live
-        // Activities from Lockin; allow, as someone trying it would.
+        // Activities from Focuslings; allow, as someone trying it would.
         if pressLock() {
             sleep(2)
             _ = pressLock()

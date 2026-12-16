@@ -64,7 +64,7 @@ public struct EndSessionIntent: LiveActivityIntent {
 public struct StartSessionIntent: LiveActivityIntent {
     public static var title: LocalizedStringResource { "Lock In" }
     public static var description: IntentDescription {
-        IntentDescription("Starts a solo focus session with its Live Activity, without opening Lockin.")
+        IntentDescription("Starts a solo focus session with its Live Activity, without opening Focuslings.")
     }
 
     /// The session's length. The session engine holds it to 1–240 minutes.

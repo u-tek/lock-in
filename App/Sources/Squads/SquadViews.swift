@@ -5,16 +5,16 @@ import Model
 import Social
 import SwiftUI
 
-// Pieces the squad screens share: a member's name, overlapping Locklings, the list row, the
+// Pieces the squad screens share: a member's name, overlapping Focuslings, the list row, the
 // egg the new-squad sheet shows, and what squad errors say.
 
 extension SquadMember {
-    /// What to call them: display name, else handle, else "Lockling" (the server's rule for the
+    /// What to call them: display name, else handle, else "Focusling" (the server's rule for the
     /// Live Activity's names).
     var nameForDisplay: String {
         if let displayName, !displayName.isEmpty { return displayName }
         if let handle, !handle.isEmpty { return handle }
-        return "Lockling"
+        return "Focusling"
     }
 
     var locklingAvatar: AvatarCode {
@@ -22,7 +22,7 @@ extension SquadMember {
     }
 }
 
-/// Up to `limit` members' Locklings, overlapping like a stack of faces. Each sits on a ring of
+/// Up to `limit` members' Focuslings, overlapping like a stack of faces. Each sits on a ring of
 /// `ringColour`, so they read apart where they overlap.
 struct SquadLocklings: View {
     let members: [SquadMember]
@@ -47,7 +47,7 @@ struct SquadLocklings: View {
     }
 }
 
-/// A squad in the Friends list: its Locklings, its name, and whether it's locked in right now.
+/// A squad in the Friends list: its Focuslings, its name, and whether it's locked in right now.
 struct SquadRow: View {
     let squad: Squad
 
@@ -79,8 +79,8 @@ struct SquadRow: View {
     }
 }
 
-/// A new squad: your Lockling hugging the squad's egg (the pet hatches from it after the first
-/// session together), with two faded Locklings waving in for the friends you'll invite.
+/// A new squad: your Focusling hugging the squad's egg (the pet hatches from it after the first
+/// session together), with two faded Focuslings waving in for the friends you'll invite.
 struct SquadHatchery: View {
     let avatar: AvatarCode
     var size: CGFloat = 220
@@ -197,7 +197,7 @@ struct EggShape: Shape {
 
 extension Error {
     /// A free limit was hit (`402 plus_required`): a squad count or a squad's size. The moment
-    /// for Lockin Plus (SPEC.md §2, paywall moment 2), never an error alert.
+    /// for Focuslings Plus (SPEC.md §2, paywall moment 2), never an error alert.
     var hitsFreeLimit: Bool {
         guard let error = self as? APIError else { return false }
         return error.status == 402 || error.code?.rawValue == "plus_required"
@@ -222,7 +222,7 @@ extension Error {
         case "session_ended", "session_not_found": return "That session has finished."
         case "minutes_invalid": return "Pick a length up to 4 hours."
         case "cheer_too_soon": return "One cheer at a time. Try again in a moment."
-        case "try_again": return "Lockin's busy. Please try again."
+        case "try_again": return "Focuslings' busy. Please try again."
         default: return error.localizedDescription
         }
     }

@@ -30,7 +30,7 @@ struct ShareCardButton: View {
         }
     }
 
-    private static let title = "My Lockin session"
+    private static let title = "My Focuslings session"
 }
 
 extension ShareCard {
@@ -40,7 +40,7 @@ extension ShareCard {
     ///
     /// - Parameters:
     ///   - myName: Your display name, when signed in; a squad's room has its own for you.
-    ///   - inviteCode: Your friend code, for "Lock in with me on Lockin".
+    ///   - inviteCode: Your friend code, for "Lock in with me on Focuslings".
     init?(record: SessionRecord, avatar: AvatarCode, streak: Int, squad: SquadSessionInfo?, myName: String?, inviteCode: String?) {
         let minutes = record.completed ? record.plannedMinutes : record.focusedMinutes
         guard minutes >= 1 else { return nil }

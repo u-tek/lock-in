@@ -54,7 +54,7 @@ public enum APIErrorCode: Hashable, Sendable {
     case alreadyImported
     /// 422 from `POST /me/coins/import`: not `{ coins, owned }`.
     case importInvalid
-    /// 403 from `PATCH /me`: the Lockling wears a part the account doesn't own;
+    /// 403 from `PATCH /me`: the Focusling wears a part the account doesn't own;
     /// `APIError.itemId` says which.
     case itemNotOwned
     /// 422 from `GET /squads/:id/leaderboard`: `week` isn't a date.
@@ -138,7 +138,7 @@ public struct APIErrorDetails: Hashable, Sendable {
     public var sessionId: String?
     /// 429: seconds to wait before trying again.
     public var retryAfter: Double?
-    /// 403 `item_not_owned` (M5): the first part of the Lockling the account doesn't own.
+    /// 403 `item_not_owned` (M5): the first part of the Focusling the account doesn't own.
     public var itemId: String?
 
     public init(limit: String? = nil, sessionId: String? = nil, retryAfter: Double? = nil, itemId: String? = nil) {
@@ -151,7 +151,7 @@ public struct APIErrorDetails: Hashable, Sendable {
     public static let empty = APIErrorDetails()
 }
 
-/// Why a request to the Lockin API didn't work.
+/// Why a request to the Focuslings API didn't work.
 public enum APIError: Error, Hashable, Sendable {
     /// This build has no API host (`LK_API_HOST` empty): the app runs solo.
     case notConfigured
@@ -247,11 +247,11 @@ extension APIError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .notConfigured:
-            return "Lockin's server isn't set up yet."
+            return "Focuslings' server isn't set up yet."
         case .offline:
             return "You're offline. Check your connection and try again."
         case .network:
-            return "Couldn't reach Lockin. Please try again."
+            return "Couldn't reach Focuslings. Please try again."
         case .invalidResponse:
             return "Something went wrong. Please try again."
         case .server(let status, let code, let message, let details):
@@ -262,21 +262,21 @@ extension APIError: LocalizedError {
             case .handleInvalid: return "Use 3–20 letters, numbers, _ or ., starting with a letter."
             case .handleNotAllowed, .nameNotAllowed: return "Please pick something else."
             case .nameInvalid: return "Names are 1 to 12 characters."
-            case .avatarInvalid: return "That Lockling couldn't be saved."
+            case .avatarInvalid: return "That Focusling couldn't be saved."
             case .deviceInvalid: return "This iPhone couldn't be registered for notifications."
             case .codeNotFound: return "That code doesn't exist. Check it and try again."
             case .codeExpired: return "That code has expired. Ask for a new one."
             case .ownCode: return "That's your own code."
             case .alreadyFriends: return "You're already friends."
             case .blocked: return "You can't add this person."
-            case .userNotFound: return "That person isn't on Lockin any more."
+            case .userNotFound: return "That person isn't on Focuslings any more."
             case .reportInvalid: return "That report couldn't be sent."
             case .plusRequired:
                 switch details.limit {
-                case "squads": return "Lockin Plus lets you be in up to 3 squads."
-                case "members": return "This squad is full. Lockin Plus squads hold up to 6."
-                case "boost": return "Pet accessories need someone in the squad with Lockin Plus."
-                default: return message ?? "That needs Lockin Plus."
+                case "squads": return "Focuslings Plus lets you be in up to 3 squads."
+                case "members": return "This squad is full. Focuslings Plus squads hold up to 6."
+                case "boost": return "Pet accessories need someone in the squad with Focuslings Plus."
+                default: return message ?? "That needs Focuslings Plus."
                 }
             case .notOwner: return "Only the squad's owner can do that."
             case .notMember: return "You're not in this squad."
@@ -297,7 +297,7 @@ extension APIError: LocalizedError {
             case .itemNotFound: return "That isn't in the shop any more."
             case .alreadyImported: return "Your coins are already on your account."
             case .importInvalid: return "Your coins couldn't be brought over."
-            case .itemNotOwned: return "Your Lockling is wearing something you don't own yet."
+            case .itemNotOwned: return "Your Focusling is wearing something you don't own yet."
             case .weekInvalid: return "That week couldn't be shown."
             case .tzInvalid: return "Your time zone couldn't be read."
             case .accessoryInvalid: return "Your pet can't wear that."

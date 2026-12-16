@@ -26,7 +26,7 @@ let package = Package(
         .library(name: "ShareCards", targets: ["ShareCards"]),
     ],
     dependencies: [
-        // Lockin Plus's purchases (M7): RevenueCat's SDK, behind `PlusStore`, used only when the
+        // Focuslings Plus's purchases (M7): RevenueCat's SDK, behind `PlusStore`, used only when the
         // build has a RevenueCat key (LK_REVENUECAT_KEY). Paywall is the only module that links it.
         .package(url: "https://github.com/RevenueCat/purchases-ios-spm", from: "5.92.0"),
     ],
@@ -34,7 +34,7 @@ let package = Package(
         .target(name: "Core"),
         .target(name: "Model", dependencies: ["Core"]),
         .target(name: "DesignSystem", dependencies: ["Core"]),
-        // The Lockling, drawn in SwiftUI shapes. The widget extension links it, so it stays
+        // The Focusling, drawn in SwiftUI shapes. The widget extension links it, so it stays
         // extension-safe: no UIApplication, no network, no bitmap assets.
         .target(name: "Creature", dependencies: ["Core", "Model", "DesignSystem"]),
         // ActivityKit's async sequences hand back values that predate strict concurrency
@@ -51,7 +51,7 @@ let package = Package(
             dependencies: ["Core", "Model", "LiveActivity", "API"],
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
-        // Lockin Plus: plans, entitlements and the purchase flow, through RevenueCat when the
+        // Focuslings Plus: plans, entitlements and the purchase flow, through RevenueCat when the
         // build has its key, on StoreKit 2 when it doesn't (M7). App only.
         .target(
             name: "Paywall",
@@ -60,7 +60,7 @@ let package = Package(
                 .product(name: "RevenueCat", package: "purchases-ios-spm"),
             ]
         ),
-        // The Lockin API: REST client, the session token in the Keychain, and the JSON models.
+        // The Focuslings API: REST client, the session token in the Keychain, and the JSON models.
         // App only (the widget extension has no network).
         .target(name: "API", dependencies: ["Core", "Model"]),
         // Accounts and friends: Sign in with Apple, handles, friend codes and QR, block and report.

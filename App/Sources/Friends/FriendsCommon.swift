@@ -6,7 +6,7 @@ import Model
 import Social
 import SwiftUI
 
-/// A friend's Lockling on a disc of its own colour: the avatar in lists and headers.
+/// A friend's Focusling on a disc of its own colour: the avatar in lists and headers.
 struct FriendAvatar: View {
     let avatar: AvatarCode
     var pose: CreaturePose = .idle
@@ -20,7 +20,7 @@ struct FriendAvatar: View {
     }
 }
 
-/// A friend in a list: Lockling, name, @handle.
+/// A friend in a list: Focusling, name, @handle.
 struct FriendRow: View {
     let friend: Friend
 

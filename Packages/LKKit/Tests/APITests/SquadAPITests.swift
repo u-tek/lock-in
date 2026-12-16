@@ -213,7 +213,7 @@ extension Sample {
 
     @Test func aMemberWithNoNamesIsALockling() {
         let member = SquadMember(id: "u9", handle: nil, displayName: "", avatarCode: "b0.c0.e0.h0", joinedAt: 0)
-        #expect(member.name == "Lockling")
+        #expect(member.name == "Focusling")
     }
 
     @Test func joiningReturnsWhatActivityKitNeeds() async throws {

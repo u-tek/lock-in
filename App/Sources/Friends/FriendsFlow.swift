@@ -112,7 +112,7 @@ struct FriendsUnavailableStep: View {
             FriendsIsland(now: now)
                 .frame(maxWidth: 380)
                 .padding(.top, LKSpacing.xxl)
-            Text("Friends arrive when the Lockin server is set up")
+            Text("Friends arrive when the Focuslings server is set up")
                 .font(LKFont.body)
                 .foregroundStyle(LKColor.textSecondary)
                 .multilineTextAlignment(.center)

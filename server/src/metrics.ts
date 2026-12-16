@@ -3,7 +3,7 @@
 //
 //   POST /metrics   { "counts": { "<event>": <whole number>, … } }  -> 204
 //
-// Anyone can call it, signed in or not: most people use Lockin solo, without an account. Nothing
+// Anyone can call it, signed in or not: most people use Focuslings solo, without an account. Nothing
 // about the caller is read or kept: not the bearer token (even if one is sent), not a device, not
 // the IP address (the per-IP limit below is Cloudflare's counter, never stored by us). A row is a
 // UTC day, an event name and a total, so nothing in it is linked to anyone.

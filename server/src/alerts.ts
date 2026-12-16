@@ -105,7 +105,7 @@ export interface LockinAlert {
   squadId: string;
   sessionId: string;
   openerId: string;
-  /** The opener's Live Activity name: display name, else handle, else "Lockling" (src/sessions.ts). */
+  /** The opener's Live Activity name: display name, else handle, else "Focusling" (src/sessions.ts). */
   openerName: string;
   /**
    * Demo Buddy locking in because the reviewer asked it to (POST /squads/:id/demo-buddy/lock-in):

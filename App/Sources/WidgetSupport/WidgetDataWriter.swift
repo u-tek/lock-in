@@ -7,7 +7,7 @@ import SessionEngine
 import Social
 import WidgetKit
 
-/// Keeps what the widgets show (`WidgetData` in the App Group) in step with the app: your Lockling,
+/// Keeps what the widgets show (`WidgetData` in the App Group) in step with the app: your Focusling,
 /// today's minutes and streak, your squads and their pets, and the session running now
 /// (docs/milestones/M6.md). Whenever any of it changes, the file is rewritten and every widget's
 /// timeline reloaded; when nothing a widget shows has changed, nothing is written.

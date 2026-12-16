@@ -3,7 +3,7 @@ import Foundation
 import UIKit
 
 /// The words on Deep Focus's shield. The shield configuration extension puts them in a
-/// `ShieldConfiguration` with `ShieldStyle`'s colours and `ShieldIcon`'s Lockling.
+/// `ShieldConfiguration` with `ShieldStyle`'s colours and `ShieldIcon`'s Focusling.
 public struct ShieldContent: Equatable, Sendable {
     public var title: String
     public var subtitle: String
@@ -36,7 +36,7 @@ public struct ShieldContent: Equatable, Sendable {
         )
     }
 
-    /// A shield still up when no session is: Lockin wasn't running to lift it, and the monitor
+    /// A shield still up when no session is: Focuslings wasn't running to lift it, and the monitor
     /// extension wasn't called in time. Its one button takes every shield down.
     public static func lifted(appName: String?) -> ShieldContent {
         ShieldContent(
@@ -60,7 +60,7 @@ public struct ShieldContent: Equatable, Sendable {
     }
 }
 
-/// The shield's look: the system's thick material with Lockin's indigo, so it reads like part of
+/// The shield's look: the system's thick material with Focuslings' indigo, so it reads like part of
 /// iOS rather than a poster. Colours are the system's dynamic ones and follow light and dark.
 public enum ShieldStyle {
     public static var backgroundBlurStyle: UIBlurEffect.Style {
@@ -72,7 +72,7 @@ public enum ShieldStyle {
         tint.withAlphaComponent(0.08)
     }
 
-    /// Lockin's one brand colour, system indigo (DesignSystem's `tint`).
+    /// Focuslings' one brand colour, system indigo (DesignSystem's `tint`).
     public static var tint: UIColor {
         LKColorCatalogue.tint.uiColor
     }

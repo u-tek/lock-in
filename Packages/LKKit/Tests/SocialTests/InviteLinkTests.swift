@@ -69,7 +69,7 @@ import UIKit
     @Test func pastedTextFindsTheCode() {
         #expect(InviteLink(text: "KQ7M-2XPA")?.code == "KQ7M2XPA")
         #expect(InviteLink(text: "  kq7m 2xpa ")?.code == "KQ7M2XPA")
-        #expect(InviteLink(text: "Lock in with me on Lockin https://lockin.example/j/KQ7M2XPA")?.code == "KQ7M2XPA")
+        #expect(InviteLink(text: "Lock in with me on Focuslings https://lockin.example/j/KQ7M2XPA")?.code == "KQ7M2XPA")
         #expect(InviteLink(text: "hello there") == nil)
         #expect(InviteLink(text: "") == nil)
     }

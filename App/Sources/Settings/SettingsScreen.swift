@@ -10,7 +10,7 @@ import StoreKit
 import SwiftUI
 import UIKit
 
-/// Settings, as a sheet from Home: your account, Plus, notifications, your Lockling, and About:
+/// Settings, as a sheet from Home: your account, Plus, notifications, your Focusling, and About:
 /// the support, privacy and terms pages (when the build has a host for them) and the version.
 /// Tapping the version five times shows the developer tools, in builds that have them
 /// (`LK_DEVELOPER_TOOLS`); nothing else leads to them.
@@ -36,7 +36,7 @@ struct SettingsScreen: View {
     @State private var isDeleting = false
     @State private var failure: String? = nil
     @State private var versionTaps = 0
-    /// Lockin Plus (M7): restoring purchases from here, and the App Store's subscription sheet.
+    /// Focuslings Plus (M7): restoring purchases from here, and the App Store's subscription sheet.
     @State private var isRestoring = false
     @State private var restoreNote: String? = nil
     @State private var showsManageSubscriptions = false
@@ -86,7 +86,7 @@ struct SettingsScreen: View {
                         editsLockling = true
                     } label: {
                         Label {
-                            Text("Edit Lockling")
+                            Text("Edit Focusling")
                                 .foregroundStyle(LKColor.textPrimary)
                         } icon: {
                             LocklingTile(avatar: engine.avatar)
@@ -150,12 +150,12 @@ struct SettingsScreen: View {
         .confirmationDialog("Delete your account?", isPresented: $confirmsDeletion, titleVisibility: .visible) {
             Button("Delete account", role: .destructive, action: deleteAccount)
         } message: {
-            Text("This deletes your friends and history from the Lockin server, and can't be undone. Your Lockling and sessions on this iPhone stay.")
+            Text("This deletes your friends and history from the Focuslings server, and can't be undone. Your Focusling and sessions on this iPhone stay.")
         }
         .errorAlert("Couldn't delete your account", message: $failure)
     }
 
-    // MARK: - Lockin Plus (M7)
+    // MARK: - Focuslings Plus (M7)
 
     /// Plus's status, which opens the paywall; with Plus, the App Store's subscription sheet; without,
     /// restoring purchases (App Review asks for a way to restore).
@@ -168,7 +168,7 @@ struct SettingsScreen: View {
                     Text(plusStatus)
                 } label: {
                     Label {
-                        Text("Lockin Plus")
+                        Text("Focuslings Plus")
                             .foregroundStyle(LKColor.textPrimary)
                     } icon: {
                         LKIconTile(systemName: LockinSymbol.plus, color: LockinColour.plus)
@@ -213,7 +213,7 @@ struct SettingsScreen: View {
         Task {
             await plus.restore()
             isRestoring = false
-            restoreNote = plus.isPlus ? nil : "This Apple Account hasn't bought Lockin Plus."
+            restoreNote = plus.isPlus ? nil : "This Apple Account hasn't bought Focuslings Plus."
         }
     }
 
@@ -330,7 +330,7 @@ struct SettingsScreen: View {
     }
 }
 
-/// You, at the top of Settings: your Lockling, name and @handle.
+/// You, at the top of Settings: your Focusling, name and @handle.
 private struct ProfileRow: View {
     let user: User
     let avatar: AvatarCode
@@ -422,7 +422,7 @@ private struct ToolRow: View {
     }
 }
 
-/// Your Lockling as a row icon, on a tile of its own colour.
+/// Your Focusling as a row icon, on a tile of its own colour.
 private struct LocklingTile: View {
     let avatar: AvatarCode
     @ScaledMetric(relativeTo: .body) private var side: CGFloat = LKIconTile.defaultSize
@@ -438,7 +438,7 @@ private struct LocklingTile: View {
     }
 }
 
-/// Settings › Edit Lockling: the same maker as onboarding, saved only on Save.
+/// Settings › Edit Focusling: the same maker as onboarding, saved only on Save.
 struct EditLocklingSheet: View {
     @ObservedObject var engine: SessionEngine
     @ObservedObject var plus: PlusStore
@@ -464,7 +464,7 @@ struct EditLocklingSheet: View {
                 LocklingEditor(avatar: $draft, isPlus: plus.isPlus, onLockedOption: { showsPaywall = true }, owned: owned)
                 Spacer(minLength: 0)
             }
-            .navigationTitle("Your Lockling")
+            .navigationTitle("Your Focusling")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

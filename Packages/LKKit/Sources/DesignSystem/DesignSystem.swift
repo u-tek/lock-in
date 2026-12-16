@@ -1,4 +1,4 @@
-/// DesignSystem: Lockin's names for the system's design, and the few pieces the system doesn't
+/// DesignSystem: Focuslings' names for the system's design, and the few pieces the system doesn't
 /// provide. The contract is design/SYSTEM.md; this module follows it.
 ///
 /// The direction is native Apple: an app Apple could have shipped in iOS 26. System colours that

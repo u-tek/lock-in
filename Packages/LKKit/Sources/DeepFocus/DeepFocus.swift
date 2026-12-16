@@ -1,15 +1,15 @@
-// DeepFocus: Lockin Plus's app blocking (SPEC.md §5.8, docs/milestones/M8.md).
+// DeepFocus: Focuslings Plus's app blocking (SPEC.md §5.8, docs/milestones/M8.md).
 //
 // The person picks distracting apps with the Family Controls picker, and `DeepFocusSelection`
 // keeps the choice. During a session those apps are shielded: a named ManagedSettings store holds
 // the shields, and a DeviceActivity schedule ends with the session, so the monitor extension lifts
-// them even when Lockin isn't running. "Open anyway" on a shield records a `Slip` in the App Group
+// them even when Focuslings isn't running. "Open anyway" on a shield records a `Slip` in the App Group
 // and lets that app through for five minutes; the app sends slips to the server when it next runs.
 //
 // Who calls what:
 // - The app: `DeepFocusAuthorization` (Screen Time access, or "waiting on Apple"),
 //   `DeepFocusSelection` (the picker's choice), `DeepFocusController` (start, pause, resume and
-//   stop with the session; slips), and `ShieldIcon.storeAvatar(_:)` (the Lockling on the shield).
+//   stop with the session; slips), and `ShieldIcon.storeAvatar(_:)` (the Focusling on the shield).
 // - The three extensions in DeepFocusExtensions/: each hands its callback to `DeepFocusEngine`.
 //
 // What they share lives in the App Group's DeepFocus directory (`DeepFocusStorage`): the selection,
@@ -60,4 +60,4 @@ enum DeepFocusActivity: String, CaseIterable, Sendable {
 }
 
 /// Deep Focus's log. Counts, states and session ids only: never app names or tokens.
-let deepFocusLog = Logger(subsystem: Bundle.main.bundleIdentifier ?? "Lockin", category: "deepFocus")
+let deepFocusLog = Logger(subsystem: Bundle.main.bundleIdentifier ?? "Focuslings", category: "deepFocus")

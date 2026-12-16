@@ -25,9 +25,9 @@ import { appStoreURL, htmlDocument } from "./web.ts";
 
 /** The pages made from Markdown, by path. */
 export const MARKDOWN_PAGES = {
-  "/privacy": { source: privacyPolicy, fallbackTitle: "Lockin Privacy Policy", description: "What Lockin collects, why, where it's kept and how to delete it." },
-  "/terms": { source: terms, fallbackTitle: "Lockin Terms of Use", description: "The terms for using Lockin and Lockin Plus." },
-  "/support": { source: support, fallbackTitle: "Lockin Support", description: "Help with Lockin: Live Activities, friends and squads, Plus, your account and safety." },
+  "/privacy": { source: privacyPolicy, fallbackTitle: "Focuslings Privacy Policy", description: "What Focuslings collects, why, where it's kept and how to delete it." },
+  "/terms": { source: terms, fallbackTitle: "Focuslings Terms of Use", description: "The terms for using Focuslings and Focuslings Plus." },
+  "/support": { source: support, fallbackTitle: "Focuslings Support", description: "Help with Focuslings: Live Activities, friends and squads, Plus, your account and safety." },
 } as const;
 
 export type MarkdownPath = keyof typeof MARKDOWN_PAGES;
@@ -35,7 +35,7 @@ export type MarkdownPath = keyof typeof MARKDOWN_PAGES;
 /** Cache-friendly but quick to change: a deploy shows up within five minutes. */
 const CACHE = "public, max-age=300";
 
-const FOOTER = `<footer><nav class="links" aria-label="Lockin">
+const FOOTER = `<footer><nav class="links" aria-label="Focuslings">
     <a href="/">Home</a><a href="/support">Support</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a>
   </nav></footer>`;
 
@@ -80,14 +80,14 @@ export async function homePage(context: Context): Promise<Response> {
   const download =
     store === undefined
       ? `<p class="card">Get it on the App Store: <mark class="owner">[OWNER: App Store link]</mark> (set <code>APP_STORE_URL</code> on the Worker)</p>`
-      : `<a class="button" href="${escapeHTML(store)}">Get Lockin on the App Store</a>`;
+      : `<a class="button" href="${escapeHTML(store)}">Get Focuslings on the App Store</a>`;
   const document = htmlDocument({
-    title: "Lockin",
-    shareTitle: "Lockin: focus with friends",
+    title: "Focuslings",
+    shareTitle: "Focuslings: focus with friends",
     description: "A focus timer you share with friends: everyone's live timer sits in your Dynamic Island and on your Lock Screen.",
     body: `<h1>Focus with friends, live on your Lock Screen.</h1>
   ${download}
-  <nav class="links" aria-label="Lockin">
+  <nav class="links" aria-label="Focuslings">
     <a href="/support">Support</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a>
   </nav>`,
     noindex: store === undefined,

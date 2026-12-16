@@ -2,7 +2,7 @@ import Combine
 import FamilyControls
 import Foundation
 
-/// Whether Lockin may shield apps: Screen Time access for the person's own device
+/// Whether Focuslings may shield apps: Screen Time access for the person's own device
 /// (FamilyControls' individual authorization), and before that, Apple's approval.
 ///
 /// Until Apple approves the Family Controls (Distribution) entitlement the app ships without it
@@ -17,9 +17,9 @@ public final class DeepFocusAuthorization: ObservableObject {
         /// Never asked, or asked in an earlier launch and not yet confirmed in this one.
         /// `request()` asks; once approved, asking again shows nothing and just confirms.
         case notDetermined
-        /// The person said no, or switched Lockin off in Settings > Screen Time.
+        /// The person said no, or switched Focuslings off in Settings > Screen Time.
         case denied
-        /// Lockin can shield apps.
+        /// Focuslings can shield apps.
         case approved
 
         /// Our status from the entitlement and FamilyControls' status.
@@ -54,7 +54,7 @@ public final class DeepFocusAuthorization: ObservableObject {
             case .restricted: "Screen Time restrictions on this iPhone don't allow Deep Focus."
             case .noPasscode: "Deep Focus needs a passcode on this iPhone. Set one in Settings, then try again."
             case .network: "Couldn't reach Apple. Check your connection and try again."
-            case .unavailable: "Screen Time isn't available to Lockin on this iPhone right now."
+            case .unavailable: "Screen Time isn't available to Focuslings on this iPhone right now."
             case .failed: "Something went wrong turning on Deep Focus. Please try again."
             }
         }

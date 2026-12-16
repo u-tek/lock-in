@@ -147,7 +147,7 @@ public final class FriendsStore: ObservableObject {
         blocked.removeAll { $0.id == person.id }
     }
 
-    /// Reports someone to the Lockin team (SPEC.md §7). Reporting doesn't block; that's separate.
+    /// Reports someone to the Focuslings team (SPEC.md §7). Reporting doesn't block; that's separate.
     public func report(userId: String, reason: ReportReason, note: String? = nil) async throws {
         try await call { try await api.report(userId: userId, reason: reason, note: note) }
     }

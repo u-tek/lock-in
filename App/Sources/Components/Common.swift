@@ -16,7 +16,7 @@ enum LockinColour {
 }
 
 extension View {
-    /// Lockin Plus's paywall as a sheet.
+    /// Focuslings Plus's paywall as a sheet.
     func lockinPaywall(isPresented: Binding<Bool>, store: PlusStore, avatar: AvatarCode) -> some View {
         sheet(isPresented: isPresented) {
             PaywallView(store: store, avatar: avatar) {

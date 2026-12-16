@@ -8,7 +8,7 @@ import UIKit
 
 // The Live Activity's look (design/SYSTEM.md, "Live Activity"). The snapshots show how it looks;
 // these pin the rules a picture can't be trusted to keep: which type each countdown uses, when a
-// countdown takes its state's colour, that members are drawn as Locklings at every size the
+// countdown takes its state's colour, that members are drawn as Focuslings at every size the
 // presentations use, and that the island's views add no padding of their own (Apple's templates
 // leave the margins to the system).
 
@@ -72,7 +72,7 @@ import UIKit
 
     @Test @MainActor func wordsStepBackWhateverTheInk() {
         // A finished member's word is secondary in either appearance; a timer takes the ink asked
-        // for: the state's colour for your own, primary for squadmates' (their Locklings show the
+        // for: the state's colour for your own, primary for squadmates' (their Focuslings show the
         // state). The one exception is the state's colour on the light Lock Screen, below.
         let start = LiveActivitySamples.fixtureDate
         let running = LiveActivityPresentation.Countdown.running(start...start.addingTimeInterval(25 * 60))
@@ -101,13 +101,13 @@ import UIKit
         #expect(timer.ink == .tone)
         // In the dark (the island, StandBy, Always-On, the Smart Stack, the dark Lock Screen) your
         // time is in your state's colour. On the light Lock Screen teal, orange and green are under
-        // 3:1 as text, so it takes the primary style and the Lockling and bar carry the state.
+        // 3:1 as text, so it takes the primary style and the Focusling and bar carry the state.
         #expect(CountdownText.resolve(.tone, for: running, in: .dark) == .tone)
         #expect(CountdownText.resolve(.tone, for: running, in: .light) == .primary)
     }
 }
 
-/// Members are Locklings, drawn by the Creature module. These check the sizes the presentations
+/// Members are Focuslings, drawn by the Creature module. These check the sizes the presentations
 /// ask for and that every member draws, in and out of Always-On.
 @Suite struct LocklingTests {
     /// One member in every state.
@@ -122,7 +122,7 @@ import UIKit
         // The compact island is 36.67 tall and its limited-width form a 28-point circle (HIG).
         #expect(ActivityMetrics.islandCreature >= 20 && ActivityMetrics.islandCreature <= 28)
         #expect(ActivityMetrics.smartStackCreature <= 28)
-        // Rows and the solo layouts are at or over the 28 points where a Lockling shows its hat
+        // Rows and the solo layouts are at or over the 28 points where a Focusling shows its hat
         // and what it's holding; under that it's only the lock and face.
         for size in [
             ActivityMetrics.expandedRowCreature, ActivityMetrics.lockScreenRowCreature, ActivityMetrics.expandedCreature,
@@ -137,7 +137,7 @@ import UIKit
     }
 
     /// Drawn, every member at every size, in and out of Always-On: a square of the asked size with
-    /// a Lockling in it, and in Always-On an outline that lights far fewer pixels.
+    /// a Focusling in it, and in Always-On an outline that lights far fewer pixels.
     @Test(arguments: ActivityMetrics.creatureSizes)
     @MainActor func everyMemberDrawsAsALockling(size: CGFloat) throws {
         for member in Self.members {
@@ -177,7 +177,7 @@ import UIKit
             context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
             return true
         }
-        try #require(drawn, "Couldn't read the drawn Lockling")
+        try #require(drawn, "Couldn't read the drawn Focusling")
         var inked = 0
         for index in stride(from: 3, to: pixels.count, by: 4) where pixels[index] > 0 {
             inked += 1
@@ -254,10 +254,10 @@ import UIKit
         let bottom = Self.size(of: ExpandedBottomView(attributes: sample.attributes, state: sample.state), width: width)
         let side = ActivityMetrics.expandedCreature
         #expect(leading == CGSize(width: side, height: side), "\(sample.id): \(leading)")
-        // The time sits at the top of a box as tall as the Lockling, so their tops line up.
+        // The time sits at the top of a box as tall as the Focusling, so their tops line up.
         #expect(trailing.height == side, "\(sample.id): \(trailing)")
         // The expanded island is at most 160 tall. Above the bottom region: the system's top
-        // margin and the Lockling; below it, the bottom margin. Leave 40 for the margins.
+        // margin and the Focusling; below it, the bottom margin. Leave 40 for the margins.
         #expect(side + bottom.height + 40 <= 160, "\(sample.id): bottom \(bottom.height)")
     }
 

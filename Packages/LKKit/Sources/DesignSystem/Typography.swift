@@ -207,7 +207,7 @@ public enum LKTypeStyle: String, CaseIterable, Sendable, Identifiable {
 }
 
 /// The type styles as fonts: `.font(LKFont.headline)`. The text ones are the system's own text
-/// styles under Lockin's names, so `.font(.headline)` is the same thing.
+/// styles under Focuslings' names, so `.font(.headline)` is the same thing.
 public enum LKFont {
     public static let largeTitle = LKTypeStyle.largeTitle.font
     public static let title2 = LKTypeStyle.title2.font

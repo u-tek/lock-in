@@ -48,7 +48,7 @@ struct WelcomePage: View {
     }
 }
 
-/// 2. Make your Lockling.
+/// 2. Make your Focusling.
 struct LocklingPage: View {
     @Binding var avatar: AvatarCode
     let isPlus: Bool
@@ -57,7 +57,7 @@ struct LocklingPage: View {
     var body: some View {
         GeometryReader { proxy in
             VStack(spacing: 0) {
-                PageTitle("Make your Lockling")
+                PageTitle("Make your Focusling")
                     .padding(.horizontal, LKSpacing.xl)
                     .padding(.top, LKSpacing.s)
                 Spacer(minLength: LKSpacing.s)

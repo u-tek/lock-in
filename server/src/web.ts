@@ -33,7 +33,7 @@ export function appStoreURL(env: Env): string | undefined {
 }
 
 export function htmlDocument(page: Document): string {
-  const brand = `<span class="mark" aria-hidden="true"></span>Lockin`;
+  const brand = `<span class="mark" aria-hidden="true"></span>Focuslings`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -44,7 +44,7 @@ ${page.noindex ? `<meta name="robots" content="noindex">\n` : ""}<title>${escape
 <meta name="description" content="${escapeHTML(page.description)}">
 <meta property="og:title" content="${escapeHTML(page.shareTitle ?? page.title)}">
 <meta property="og:description" content="${escapeHTML(page.description)}">
-<meta property="og:site_name" content="Lockin">
+<meta property="og:site_name" content="Focuslings">
 <style>
 ${BASE_CSS}${page.prose === true ? PROSE_CSS : ""}</style>
 </head>

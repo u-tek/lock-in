@@ -3,7 +3,7 @@ import DesignSystem
 import Model
 import SwiftUI
 
-/// Made-up Locklings for the pitch, the squads teaser and snapshots.
+/// Made-up Focuslings for the pitch, the squads teaser and snapshots.
 ///
 /// Parts are picked from `CreatureCatalogue` by position rather than written as codes, so the
 /// samples only ever use parts this build can draw, however the catalogue grows.
@@ -25,7 +25,7 @@ enum SampleLocklings {
         ]
     }
 
-    /// A Lockling made only of free parts: "you" in snapshots.
+    /// A Focusling made only of free parts: "you" in snapshots.
     static var you: AvatarCode {
         avatar(body: 0, colour: 2, eyes: 1, hat: 1, includingPlus: false)
     }
@@ -48,7 +48,7 @@ enum SampleLocklings {
     }
 }
 
-/// A Lockling on a soft circle of its own colour: the hero of most screens.
+/// A Focusling on a soft circle of its own colour: the hero of most screens.
 struct LocklingHero: View {
     enum Backdrop {
         /// A flat, pale disc: the creature editor, where the colour is the point.
@@ -89,7 +89,7 @@ struct LocklingHero: View {
     }
 }
 
-/// A short bounce when `trigger` changes: a Lockling reacting to being poked or dressed. Skipped
+/// A short bounce when `trigger` changes: a Focusling reacting to being poked or dressed. Skipped
 /// with Reduce Motion.
 struct BumpEffect<Trigger: Equatable>: ViewModifier {
     let trigger: Trigger

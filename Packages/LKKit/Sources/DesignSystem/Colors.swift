@@ -91,7 +91,7 @@ public struct LKColorGroup: Hashable, Sendable, Identifiable {
     }
 }
 
-/// Every colour Lockin names, each one a system colour (design/SYSTEM.md). Views use `LKColor`;
+/// Every colour Focuslings names, each one a system colour (design/SYSTEM.md). Views use `LKColor`;
 /// the tokens page and the tests use these.
 ///
 /// The brand is one tint, indigo: the colour of Focus and Sleep in iOS, calm, and distinct from
@@ -221,7 +221,7 @@ public enum LKColorCatalogue {
     public static let all: [LKColorToken] = groups.flatMap { $0.tokens }
 }
 
-/// Lockin's colours for views: thin names over system colours, each following the appearance
+/// Focuslings' colours for views: thin names over system colours, each following the appearance
 /// it's drawn in. Built from `LKColorCatalogue`, so what the tokens page shows is what's drawn.
 ///
 /// Prefer the system's own where it fits: `.tint` for the tint, `role: .destructive` for red,

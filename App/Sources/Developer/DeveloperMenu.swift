@@ -100,7 +100,7 @@ struct DeveloperMenu: View {
         } header: {
             Text("Push-to-start spike")
         } footer: {
-            Text("Join 25 and Join 50 on a squad alert run without opening Lockin, and the server starts the Live Activity.")
+            Text("Join 25 and Join 50 on a squad alert run without opening Focuslings, and the server starts the Live Activity.")
         }
     }
 

@@ -6,7 +6,7 @@ import Paywall
 import Social
 import SwiftUI
 
-/// Squads first (each one's Locklings, and a new one or one to join), then your friend code (big,
+/// Squads first (each one's Focuslings, and a new one or one to join), then your friend code (big,
 /// as a QR code, and as a link to share), a way to add a friend by theirs, and your friends.
 struct FriendsScreen: View {
     enum Sheet: Identifiable {
@@ -181,7 +181,7 @@ struct FriendsScreen: View {
                         }
                     }
                 }
-                .accessibilityValue(needsPlusForNewSquad ? Text("Lockin Plus") : Text(""))
+                .accessibilityValue(needsPlusForNewSquad ? Text("Focuslings Plus") : Text(""))
             }
             Button {
                 sheet = .joinSquad
@@ -278,7 +278,7 @@ struct FriendsScreen: View {
         if let code = friends.code {
             ShareLink(
                 item: InviteLink.shareURL(for: code),
-                subject: Text("Lockin"),
+                subject: Text("Focuslings"),
                 message: Text(InviteLink.shareMessage)
             ) {
                 content
@@ -350,7 +350,7 @@ struct FriendsScreen: View {
         }
     }
 
-    /// No friends yet: your Lockling waves, and the invite is the one big button.
+    /// No friends yet: your Focusling waves, and the invite is the one big button.
     private var emptySection: some View {
         Section {
             VStack(spacing: LKSpacing.l) {

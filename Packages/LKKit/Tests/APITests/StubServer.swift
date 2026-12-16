@@ -1,7 +1,7 @@
 import Foundation
 @testable import API
 
-/// A made-up Lockin server for one test: a host of its own, answered by `StubURLProtocol`, so tests
+/// A made-up Focuslings server for one test: a host of its own, answered by `StubURLProtocol`, so tests
 /// running in parallel never see each other's requests.
 final class StubServer: @unchecked Sendable {
     struct Request: Sendable {

@@ -10,18 +10,18 @@ nobody else does: **your friends' live timers in your Dynamic Island** (SPEC.md 
 
 ## Name (30 characters max)
 
-**Lockin** (6)
+**Focuslings** (6)
 
-> **[OWNER: check availability before anything else.]** SPEC.md's header calls "Lockin" a working
+> **[OWNER: check availability before anything else.]** The app is now called Focuslings (NAMES.md); it was "Lockin", a working
 > name and asks for a `NAMES.md` with the App Store and domain checks. That file doesn't exist yet.
-> Search the App Store for "Lockin" and "Lock in", try to create the name in App Store Connect
+> Search the App Store for "Focuslings" and "Lock in", try to create the name in App Store Connect
 > (it must be unique), and check the domain and the social handles you'd want. If the name is
 > taken, these fit and keep the search words:
 >
-> - `Lockin: Study with Friends` (26)
-> - `Lockin - Focus with Friends` (27)
+> - `Focuslings: Study with Friends` (26)
+> - `Focuslings - Focus with Friends` (27)
 >
-> Whichever you use, the app's home-screen name stays `Lockin` (`CFBundleDisplayName` in
+> Whichever you use, the app's home-screen name stays `Focuslings` (`CFBundleDisplayName` in
 > `project.yml`).
 
 ## Subtitle (30 characters max)
@@ -66,7 +66,7 @@ study,pomodoro,squad,productivity,homework,exam,revision,streak,pet,group,body,d
 ```text
 Your friends' focus timers, live in your Dynamic Island.
 
-Lockin is a focus timer you share. Start a session with your squad and everyone's countdown sits in your Dynamic Island and on your Lock Screen while you work. Glance down to see who's still locked in, who's on a break and who just finished, without opening a thing.
+Focuslings is a focus timer you share. Start a session with your squad and everyone's countdown sits in your Dynamic Island and on your Lock Screen while you work. Glance down to see who's still locked in, who's on a break and who just finished, without opening a thing.
 
 LOCK IN TOGETHER
 • Start a squad session and your friends get a nudge to join
@@ -85,7 +85,7 @@ Stand your iPhone on its side on a charger and StandBy turns your squad into a f
 
 GREAT SOLO, TOO
 • 25, 50 or 90 minutes, one tap
-• Make your Lockling, a little padlock with a face, and watch it lock in with you
+• Make your Focusling, a little padlock with a face, and watch it lock in with you
 • Earn coins for every focused minute and spend them on cosmetics
 • No account needed to start
 
@@ -103,7 +103,7 @@ Terms of Use: [OWNER: https://yourdomain/terms]
 Privacy Policy: [OWNER: https://yourdomain/privacy]
 ```
 
-[OWNER: before submitting, make the Lockin Plus paragraph match the paywall exactly, and remove
+[OWNER: before submitting, make the Focuslings Plus paragraph match the paywall exactly, and remove
 anything that hasn't shipped. Deep Focus needs Apple's Family Controls approval (M8), and Squad
 Boost and streak freezes are M7. Do the same for any free feature above that isn't in the build,
 like the pet, streaks and leaderboard (M5).]
@@ -121,7 +121,7 @@ like the pet, streaks and leaderboard (M5).]
 | EULA | Apple's standard licence agreement. Our own terms (`terms.md`) are linked from the description and the paywall |
 | Copyright | `[OWNER: year] [OWNER: your name or business name]` |
 | Age rating | See `app-review-notes.md` §7 |
-| Price | Free, with in-app purchases (Lockin Plus) |
+| Price | Free, with in-app purchases (Focuslings Plus) |
 | Availability | [OWNER: countries. Australia and New Zealand first keeps US and EU obligations for later; see the checklist] |
 
 ## Screenshots: the 6.9-inch set
@@ -145,17 +145,17 @@ The first three show up in search results, so they carry the 4.3 story.
 |---|---|---|---|---|---|
 | 1 | `store.1` | **Your friends, in your Dynamic Island** | See who's still locked in, without opening a thing. | The expanded island (you and three squadmates, all locked in, with their countdowns) over the Home Screen with the Squad pet and Lock in widgets | `ExpandedIslandPreview` (the Lab's frame round the `LiveActivity` views), `WidgetViews` |
 | 2 | `store.2` | **Lock in together** | Your whole squad's timers, right on your Lock Screen. | A Lock Screen at night: the clock, the Squad pet's Lock Screen widgets, and the squad's Live Activity with five members (three locked in, one on a break, one done) | `LockScreenPreview`, `SquadPetWidgetView` |
-| 3 | `store.3` | **Desk mode for study sessions** | Stand your phone on its side while it charges. | A phone on its side in StandBy on a stand on a desk: squad name, "4 of 4 locked in", the pet, your big countdown and everyone's Locklings with timers | The StandBy presentation (`lab.liveactivity.standby`) |
+| 3 | `store.3` | **Desk mode for study sessions** | Stand your phone on its side while it charges. | A phone on its side in StandBy on a stand on a desk: squad name, "4 of 4 locked in", the pet, your big countdown and everyone's Focuslings with timers | The StandBy presentation (`lab.liveactivity.standby`) |
 | 4 | `store.4` | **Grow a squad pet** | It grows with every minute you focus together. | The squad's page: the pet (teen sprout), its mood, the six-day streak and this week's leaderboard | `squads.detail` |
-| 5 | `store.5` | **Works solo too** | Earn coins, keep a streak, dress up your Lockling. | Home, solo: your Lockling, coins, today's minutes, your streak and the session lengths | `home` |
+| 5 | `store.5` | **Works solo too** | Earn coins, keep a streak, dress up your Focusling. | Home, solo: your Focusling, coins, today's minutes, your streak and the session lengths | `home` |
 
 Ideas for more, up to 10 (not built):
 
 | Headline | What it shows |
 |---|---|
-| **Make your Lockling.** | The Lockling maker with a grid of other Locklings in different colours, hats and poses |
+| **Make your Focusling.** | The Focusling maker with a grid of other Focuslings in different colours, hats and poses |
 | **More squad, more style.** | Plus features (bigger squads, cosmetics, Squad Boost and so on), no prices |
-| **Friends by code. No strangers.** | The Friends screen with your code and QR code, and the friends list with Locklings |
+| **Friends by code. No strangers.** | The Friends screen with your code and QR code, and the friends list with Focuslings |
 | **Cheer them on.** | Lock Screen card with a cheer popping on a squadmate |
 
 Rules for all of them:
@@ -172,6 +172,6 @@ Rules for all of them:
 15 to 30 seconds, 9:16, recorded on a real phone, since CI can't film the island. Suggested cut:
 lock in (2 s) → a friend joins and the island shows +1 (4 s) → long-press for the expanded view
 (4 s) → lock the phone to see the squad on the Lock Screen (4 s) → StandBy on a desk (5 s) → a
-squadmate finishes and their Lockling celebrates (4 s). App previews must show only the app and the
+squadmate finishes and their Focusling celebrates (4 s). App previews must show only the app and the
 system UI it creates, with no hands or other phones. Film the hands-on versions for social media
 instead (see the launch content plan in `checklist.md`).

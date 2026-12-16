@@ -33,7 +33,7 @@ public final class SessionEngine: ObservableObject {
     @Published public internal(set) var phase: Phase
     @Published public internal(set) var stats: FocusStats
     /// Saved when set. Mid-session, a solo Live Activity picks it up too (a squad room keeps the
-    /// Lockling it was joined with).
+    /// Focusling it was joined with).
     @Published public var avatar: AvatarCode {
         didSet { avatarChanged(from: oldValue) }
     }
@@ -78,7 +78,7 @@ public final class SessionEngine: ObservableObject {
 
     // Squad sessions (SessionEngine+Squad.swift).
 
-    /// The Lockin API, for squad sessions. Nil: solo only.
+    /// The Focuslings API, for squad sessions. Nil: solo only.
     var api: (any LockinAPI)?
     /// The squad room's Live Activity.
     var roomActivity: LockinActivity?
@@ -110,7 +110,7 @@ public final class SessionEngine: ObservableObject {
     ///   - liveActivities: The controller that mirrors the session as a Live Activity, or nil for
     ///     none (tests). No default: `LiveActivityController()` is main-actor isolated, and a
     ///     default argument is evaluated outside the actor in this Swift 5 mode module.
-    ///   - api: The Lockin API for squad sessions; nil for solo only. `configure(api:)` sets it
+    ///   - api: The Focuslings API for squad sessions; nil for solo only. `configure(api:)` sets it
     ///     later.
     public init(
         store: SessionStore = .appGroup(),
@@ -493,7 +493,7 @@ public final class SessionEngine: ObservableObject {
     private func avatarChanged(from oldValue: AvatarCode) {
         guard avatar != oldValue else { return }
         stored.avatar = avatar.code
-        // A squad room has the Lockling its member joined with; only a solo activity follows.
+        // A squad room has the Focusling its member joined with; only a solo activity follows.
         if var session = stored.active, !session.isSquad {
             session.version += 1
             stored.active = session

@@ -3,9 +3,9 @@ import Foundation
 /// How starting (or resuming) Deep Focus for a session went.
 public enum DeepFocusStartOutcome: Equatable, Sendable {
     /// Shields are up, and a DeviceActivity schedule lifts them when the session ends even if
-    /// Lockin isn't running.
+    /// Focuslings isn't running.
     case shielding
-    /// Shields are up, but DeviceActivity refused the schedule. Lockin lifts them itself
+    /// Shields are up, but DeviceActivity refused the schedule. Focuslings lifts them itself
     /// (`DeepFocusController.stop()` when the session ends, `reconcile()` at launch), and a shield
     /// left up after the session offers to unlock.
     case shieldingWhileLockinRuns

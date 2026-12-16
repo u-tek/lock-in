@@ -53,11 +53,11 @@ public enum PlusStoreError: Error, Equatable, Sendable, LocalizedError {
     }
 }
 
-/// Lockin Plus: the products, whether this person has Plus, buying and restoring.
+/// Focuslings Plus: the products, whether this person has Plus, buying and restoring.
 ///
 /// Through RevenueCat when the build has its public key (`LK_REVENUECAT_KEY`, M7), on StoreKit 2
 /// directly when it doesn't, so a build without RevenueCat still sells Plus. Either way Plus is on
-/// when this Apple Account bought it, or when the signed-in Lockin account has it (`User.plusUntil`:
+/// when this Apple Account bought it, or when the signed-in Focuslings account has it (`User.plusUntil`:
 /// bought on another phone, or the server says so). After any purchase or restore the app has the
 /// server check with RevenueCat (`afterPurchase`, `POST /me/plus/refresh`).
 @MainActor
@@ -77,10 +77,10 @@ public final class PlusStore: ObservableObject {
     /// Plus from this Apple Account's purchases: StoreKit's current entitlements, or RevenueCat's
     /// `plus` entitlement. Settings offers "Manage subscription" for these.
     @Published public private(set) var hasPurchasedPlus: Bool
-    /// The signed-in Lockin account's Plus, as the server last said (`User.plusUntil`, Unix
+    /// The signed-in Focuslings account's Plus, as the server last said (`User.plusUntil`, Unix
     /// seconds; lifetime is year 9999).
     @Published public private(set) var accountPlusUntil: Double? = nil
-    /// The Lockin account RevenueCat knows this person as; nil when signed out (anonymous).
+    /// The Focuslings account RevenueCat knows this person as; nil when signed out (anonymous).
     private(set) var accountID: String?
 
     /// Counts paywall views, trials and purchases. Event counts only.
@@ -150,7 +150,7 @@ public final class PlusStore: ObservableObject {
 
     // MARK: - The account (M7)
 
-    /// The signed-in Lockin account, whenever it changes: its Plus counts too, and RevenueCat knows
+    /// The signed-in Focuslings account, whenever it changes: its Plus counts too, and RevenueCat knows
     /// purchases by its id (`logIn`; `logOut` when it's nil, signed out). Without a key only the
     /// Plus is kept.
     public func noteAccount(id: String?, plusUntil: Double?) {
@@ -249,7 +249,7 @@ public final class PlusStore: ObservableObject {
             revenueCatYearlyPerMonth = plans[.yearly]?.pricePerMonth
             await noteTrialEligibility(products)
         } catch {
-            Log.app.error("Couldn't load Lockin Plus's offering from RevenueCat")
+            Log.app.error("Couldn't load Focuslings Plus's offering from RevenueCat")
         }
         if let plus = await revenueCat.currentPlus() {
             notePurchasedPlus(plus)

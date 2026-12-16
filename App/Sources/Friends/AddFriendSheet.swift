@@ -7,7 +7,7 @@ import Social
 import SwiftUI
 
 /// Add a friend or join a squad by code: type it or paste it (a link works too), then their
-/// Locklings bounce in. An invite link's code goes through here too, as whichever it turns out
+/// Focuslings bounce in. An invite link's code goes through here too, as whichever it turns out
 /// to be.
 struct AddFriendSheet: View {
     enum Purpose: Equatable {

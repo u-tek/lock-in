@@ -1,7 +1,7 @@
 import Model
 import SwiftUI
 
-/// A Lockling: a small padlock with a face, drawn from an avatar code in a pose.
+/// A Focusling: a small padlock with a face, drawn from an avatar code in a pose.
 ///
 /// Shapes only, so it's safe in the widget extension and crisp at any size. It fills a
 /// `size` × `size` square and stays inside it in every pose, hats included, so it lines up in
@@ -33,7 +33,7 @@ public struct CreatureView: View {
             }
         }
         .frame(width: geometry.size, height: geometry.size, alignment: .topLeading)
-        // Flattened first, so a faded Lockling (`left`) fades as one: the shackle's legs don't
+        // Flattened first, so a faded Focusling (`left`) fades as one: the shackle's legs don't
         // show through its body.
         .compositingGroup()
         .opacity(palette.overallOpacity)
@@ -62,7 +62,7 @@ private struct LocklingLayerView: View {
     }
 }
 
-/// The colours a Lockling is painted in: its own system colour for the body, a steel-grey
+/// The colours a Focusling is painted in: its own system colour for the body, a steel-grey
 /// shackle, and system colours for everything it holds or wears.
 struct LocklingPalette {
     /// The body's colour: the avatar's, or grey for a member who left.
@@ -72,7 +72,7 @@ struct LocklingPalette {
     /// The body's gradient runs over the body, not the whole frame.
     let bodyTop: CGFloat
     let bodyBottom: CGFloat
-    /// The cap is blue, unless the Lockling is too.
+    /// The cap is blue, unless the Focusling is too.
     let capColour: Color
 
     init(colour: Int, pose: CreaturePose, reduced: Bool, geometry: LocklingGeometry) {
@@ -90,7 +90,7 @@ struct LocklingPalette {
         pose == .left ? 0.55 : 1
     }
 
-    /// Always-On dims everything but the outline, the shackle and the face, so the Lockling reads
+    /// Always-On dims everything but the outline, the shackle and the face, so the Focusling reads
     /// as a light line drawing.
     func opacity(for paint: LocklingPaint) -> Double {
         guard reduced else { return 1 }

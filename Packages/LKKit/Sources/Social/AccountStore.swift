@@ -29,7 +29,7 @@ public enum HandleStatus: Equatable, Sendable {
     }
 }
 
-/// Your Lockin account: signing in with Apple, picking a handle, your profile, signing out and
+/// Your Focuslings account: signing in with Apple, picking a handle, your profile, signing out and
 /// deleting the account, and registering this phone for pushes.
 ///
 /// Accounts are optional (docs/milestones/M2.md): everything solo works signed out. The last
@@ -221,7 +221,7 @@ public final class AccountStore: ObservableObject {
         }
     }
 
-    /// Saves the handle and display name (and the Lockling, when given), sending only what
+    /// Saves the handle and display name (and the Focusling, when given), sending only what
     /// changed. Throws `APIError`: `handleTaken`, `handleInvalid`, `handleNotAllowed`,
     /// `nameInvalid`, `nameNotAllowed`, …
     public func setProfile(handle: String, displayName: String, avatar: AvatarCode? = nil) async throws {
@@ -245,7 +245,7 @@ public final class AccountStore: ObservableObject {
         adopt(saved)
     }
 
-    /// Saves your Lockling to the account, so friends see the one on this phone. Does nothing
+    /// Saves your Focusling to the account, so friends see the one on this phone. Does nothing
     /// signed out or when it's already saved; a failure waits for the next change.
     public func updateAvatar(_ avatar: AvatarCode) async {
         guard let current = user, avatar.code != current.avatarCode else { return }
@@ -253,11 +253,11 @@ public final class AccountStore: ObservableObject {
             let saved = try await call { try await api.updateMe(ProfileUpdate(avatarCode: avatar.code)) }
             adopt(saved)
         } catch {
-            Log.api.error("Couldn't save the Lockling to the account")
+            Log.api.error("Couldn't save the Focusling to the account")
         }
     }
 
-    // MARK: - Lockin Plus (M7)
+    // MARK: - Focuslings Plus (M7)
 
     /// After a purchase or a restore: the server asks RevenueCat about this account
     /// (`POST /me/plus/refresh`), and the account it answers with (its `plusUntil`) is taken. Best
@@ -271,7 +271,7 @@ public final class AccountStore: ObservableObject {
             adopt(user)
             return true
         } catch {
-            Log.api.error("Couldn't refresh Lockin Plus on the account")
+            Log.api.error("Couldn't refresh Focuslings Plus on the account")
             return false
         }
     }

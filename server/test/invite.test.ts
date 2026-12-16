@@ -30,10 +30,10 @@ describe("GET /j/:code", () => {
     expect(headers.get("content-security-policy")).toContain("default-src 'none'");
     expect(text).toMatch(/^<!doctype html>/);
     expect(text).toContain('<meta name="viewport"');
-    expect(text).toContain("Lockin");
+    expect(text).toContain("Focuslings");
     expect(text).toContain("<h1>Ava wants to lock in with you</h1>");
     expect(text).toContain(`<meta property="og:title" content="Ava wants to lock in with you">`);
-    expect(text).toContain(`<a class="button" href="lockin://j/${code}">Open in Lockin</a>`);
+    expect(text).toContain(`<a class="button" href="lockin://j/${code}">Open in Focuslings</a>`);
     // Split in two for reading, as the app shows it; the app drops the space when it's typed in.
     expect(text).toContain(`<p class="code" aria-label="Friend code ${code.split("").join(" ")}">${code.slice(0, 4)} ${code.slice(4)}</p>`);
     expect(text).toContain(`href="${APP_STORE_URL}"`);

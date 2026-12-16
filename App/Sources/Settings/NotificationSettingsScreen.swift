@@ -98,7 +98,7 @@ struct NotificationSettingsScreen: View {
     private var alertsFooter: String {
         switch model.status {
         case .unknown, .authorised: "When someone in your squad locks in."
-        case .denied: "Turn on notifications for Lockin in Settings."
+        case .denied: "Turn on notifications for Focuslings in Settings."
         case .notAsked: "Know when your squad locks in."
         }
     }

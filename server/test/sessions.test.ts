@@ -103,9 +103,9 @@ describe("POST /sessions, solo", () => {
     expect(app.apns.requests).toHaveLength(0);
   });
 
-  test("a name falls back to the handle, then to Lockling", async () => {
+  test("a name falls back to the handle, then to Focusling", async () => {
     const newcomer = await app.signIn("sub.newcomer");
-    expect((await start(newcomer, { minutes: 5 })).contentState.m[0].n).toBe("Lockling");
+    expect((await start(newcomer, { minutes: 5 })).contentState.m[0].n).toBe("Focusling");
     const handled = await app.user("verylonghandle123", null);
     expect((await start(handled, { minutes: 5 })).contentState.m[0].n).toBe("verylonghand");
   });

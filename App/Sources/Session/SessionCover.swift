@@ -26,7 +26,7 @@ struct SessionCover: View {
     /// The session on screen is a squad's. Set while it runs and kept through its finish, which
     /// the engine may already have moved on from.
     @State private var isSquad: Bool
-    /// The first squad session ever completed here: Lockin Plus's moment (SPEC.md §2, paywall
+    /// The first squad session ever completed here: Focuslings Plus's moment (SPEC.md §2, paywall
     /// moment 1).
     @State private var offersPlus: Bool
     /// The squad pet's stage when this squad session began (M5): the finished screen shows the

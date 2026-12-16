@@ -186,9 +186,9 @@ describe("placeholders", () => {
 
 describe("the drafts in docs/launch/", () => {
   for (const [file, title] of [
-    ["privacy-policy.md", "Lockin Privacy Policy"],
-    ["terms.md", "Lockin Terms of Use"],
-    ["support.md", "Lockin Support"],
+    ["privacy-policy.md", "Focuslings Privacy Policy"],
+    ["terms.md", "Focuslings Terms of Use"],
+    ["support.md", "Focuslings Support"],
   ] as const) {
     test(`${file} renders, with its title and nothing left as raw Markdown`, () => {
       const source = readFileSync(new URL(`../../docs/launch/${file}`, import.meta.url), "utf8");

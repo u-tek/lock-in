@@ -2,8 +2,8 @@ import Model
 import Testing
 @testable import Creature
 
-/// The shop (`ShopCatalogue`, a copy of `fixtures/shop/catalogue.json`) sells what the Lockling can
-/// draw (`CreatureCatalogue`), and both agree on what's Lockin Plus.
+/// The shop (`ShopCatalogue`, a copy of `fixtures/shop/catalogue.json`) sells what the Focusling can
+/// draw (`CreatureCatalogue`), and both agree on what's Focuslings Plus.
 @Suite struct ShopCatalogueMatchTests {
     private func options(_ part: ShopPart) -> [CreatureOption] {
         switch part {

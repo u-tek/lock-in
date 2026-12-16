@@ -4,7 +4,7 @@ import Model
 /// What the Squad pet widget shows: a squad's pet, or, signed out or squadless, you.
 public enum PetWidgetContent: Hashable, Sendable {
     case squad(WidgetData.Squad)
-    /// No squad to show: your Lockling, your own streak and today's minutes. Most people start
+    /// No squad to show: your Focusling, your own streak and today's minutes. Most people start
     /// here (SPEC.md §1.1), so it has to be worth a place on the Home Screen on its own.
     case solo(avatar: AvatarCode, streak: Int, todayMinutes: Int)
 
@@ -56,7 +56,7 @@ public enum LockInWidgetState: Hashable, Sendable {
 /// Made-up data for the widget gallery's previews, placeholders, and the app's `widgets.*`
 /// snapshots.
 public enum WidgetSamples {
-    /// A free-parts Lockling.
+    /// A free-parts Focusling.
     public static let avatar = AvatarCode(body: 0, colour: 2, eyes: 1, hat: 1)
 
     /// A squad four days into a streak, with a happy teen sprout and two locked in now.

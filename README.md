@@ -1,4 +1,6 @@
-# Lockin
+# Focuslings
+
+Formerly "Lockin" (the working name, still used in the code). See `NAMES.md`.
 
 Lock in with your friends: their live focus timers sit in your Dynamic Island and on your Lock
 Screen while you work, and your squad's shared pet only grows when everyone stays focused.

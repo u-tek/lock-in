@@ -3,7 +3,7 @@ import Core
 import Foundation
 import Model
 
-/// Coins and the Lockling items you own, and the coin shop (docs/milestones/M5.md).
+/// Coins and the Focusling items you own, and the coin shop (docs/milestones/M5.md).
 ///
 /// Signed in, the server is the authority: the balance is the account's (`GET /me`), what you own
 /// is `GET /me/cosmetics`, and buying goes through `POST /shop/buy`. Signed out, everything stays on
@@ -36,7 +36,7 @@ public final class ShopStore: ObservableObject {
 
     /// - Parameters:
     ///   - wallet: where signed-out purchases are kept.
-    ///   - avatar: the Lockling on this phone. The first time the shop sees a phone (no wallet
+    ///   - avatar: the Focusling on this phone. The first time the shop sees a phone (no wallet
     ///     saved yet), the free parts it's wearing become yours: every part was free before the
     ///     shop, and nobody should lose what they're wearing to it.
     ///   - localEarned: the session engine's coins, until the app keeps it current.
@@ -144,7 +144,7 @@ public final class ShopStore: ObservableObject {
     }
 
     /// Brings this phone's coins and items over to the signed-in account (`POST /me/coins/import`),
-    /// unless they've gone to it already. Call before saving a Lockling to the account: the
+    /// unless they've gone to it already. Call before saving a Focusling to the account: the
     /// server only lets it wear parts the account owns. A 409 `already_imported` counts as done;
     /// offline, it's tried again next time.
     public func importIfNeeded() async {
@@ -218,7 +218,7 @@ public final class ShopStore: ObservableObject {
         }
     }
 
-    /// The free parts `avatar` wears become this phone's, signed out: the Lockling made in
+    /// The free parts `avatar` wears become this phone's, signed out: the Focusling made in
     /// onboarding is free to make (SPEC.md §1.1, "pick your creature"). Defaults and Plus parts
     /// aren't items to keep.
     public func keepParts(of avatar: AvatarCode) {

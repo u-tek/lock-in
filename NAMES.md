@@ -1,5 +1,17 @@
 # Names
 
+**Decision (16 Dec 2026):** the app is **Focuslings**, and the mascot is a **Focusling**. The store
+name is planned as "Focuslings: Study with Friends" with the subtitle "Group focus timer & shared
+pet". Checked so far: no exact App Store match on a web search. Not yet checked: App Store Connect,
+the domain, social handles and a trademark search. Backups if it's taken: Nestmates, Hatchmates,
+Petpact, Burrowmates.
+
+The app shows the new name everywhere a person reads it (home screen, screens, Live Activity,
+widgets, web pages). The code keeps `Lockin` in type names, bundle IDs, the `lockin://` URL scheme
+and `LockinAttributes`, so nothing on the Apple or server side has to change.
+
+The notes below are from October, when the name was still open.
+
 SPEC.md calls "Lockin" a working name. These are candidates to check before launch. **None of them
 has been checked yet**: App Store Connect only tells you a name is taken when you try to create
 the app with it, and domains and social handles need a look on the day.

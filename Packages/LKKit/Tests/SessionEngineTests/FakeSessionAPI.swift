@@ -4,7 +4,7 @@ import Foundation
 import Model
 @testable import SessionEngine
 
-/// A Lockin API for the squad session tests: answers from fixed values, records every call, and
+/// A Focuslings API for the squad session tests: answers from fixed values, records every call, and
 /// hands the test the live view so it can play the room's messages.
 final class FakeSessionAPI: LockinAPI, @unchecked Sendable {
     enum Call: Equatable, Sendable {

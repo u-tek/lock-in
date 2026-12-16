@@ -3,12 +3,12 @@ import ManagedSettings
 import ManagedSettingsUI
 import UIKit
 
-/// Draws Deep Focus's shield over an app or website the person blocked: their Lockling,
+/// Draws Deep Focus's shield over an app or website the person blocked: their Focusling,
 /// "You're locked in", "Back to focus" and "Open anyway". LockinShieldAction handles the buttons.
 ///
 /// The system runs this in a sandbox with no network that keeps what it's told (app names) inside
 /// the extension, and draws its own default shield if the answer is slow
-/// (ShieldConfigurationDataSource). So it only reads: the session state and the Lockling's avatar
+/// (ShieldConfigurationDataSource). So it only reads: the session state and the Focusling's avatar
 /// code, both from the App Group. The app's name goes on the shield and nowhere else.
 final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
     private let engine = DeepFocusEngine.live()

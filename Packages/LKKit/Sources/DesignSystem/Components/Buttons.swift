@@ -1,6 +1,6 @@
 import SwiftUI
 
-// Lockin's buttons are the system's (design/SYSTEM.md): Liquid Glass on iOS 26, bordered before
+// Focuslings' buttons are the system's (design/SYSTEM.md): Liquid Glass on iOS 26, bordered before
 // it. Both pick up the root's tint and handle press, disabled, Dynamic Type and Increase Contrast
 // themselves, which a hand-drawn style would have to redo.
 //

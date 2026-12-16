@@ -86,17 +86,17 @@ struct DeepFocusScreen: View {
             Button {
                 showsPaywall = true
             } label: {
-                Label("Get Lockin Plus", systemImage: LockinSymbol.plus)
+                Label("Get Focuslings Plus", systemImage: LockinSymbol.plus)
             }
         }
     }
 
-    /// Apple hasn't approved Family Controls for Lockin yet.
+    /// Apple hasn't approved Family Controls for Focuslings yet.
     private var comingSoon: some View {
         Section {
             LabeledContent("Deep Focus", value: "Coming soon")
         } footer: {
-            Text("Waiting on Apple to approve app blocking for Lockin.")
+            Text("Waiting on Apple to approve app blocking for Focuslings.")
         }
     }
 
@@ -105,7 +105,7 @@ struct DeepFocusScreen: View {
             Button("Turn on Deep Focus", action: ask)
                 .disabled(isAsking)
         } footer: {
-            Text("Screen Time asks first. Lockin never sees which apps you choose.")
+            Text("Screen Time asks first. Focuslings never sees which apps you choose.")
         }
     }
 
@@ -118,7 +118,7 @@ struct DeepFocusScreen: View {
                 }
             }
         } footer: {
-            Text("Allow Lockin in Settings › Screen Time.")
+            Text("Allow Focuslings in Settings › Screen Time.")
         }
     }
 

@@ -4,7 +4,7 @@ import SwiftUI
 /// The squad's pet (SPEC.md §1.5): the egg, then a puff, sprout, ember or pebble at baby, teen and
 /// adult, and the adult in a halo for the prestige forms, with its mood in its face.
 ///
-/// Shapes only, like the Lockling (`CreatureView`), so it's safe in the widget extension and the
+/// Shapes only, like the Focusling (`CreatureView`), so it's safe in the widget extension and the
 /// Live Activity, and crisp at any size. It fills a `size` × `size` square, standing on the
 /// bottom, and stays inside it at every stage, so a growing pet never pushes a row about. Below
 /// `PetGeometry.detailFrom` (28) points it keeps its shape and face and drops the small things,
@@ -84,7 +84,7 @@ private struct PetLayerView: View {
 }
 
 /// The colours a pet is painted in: its species' system colours for the body and what grows on it,
-/// and system colours for its face, cheeks, tear and sparkles, as the Lockling's are.
+/// and system colours for its face, cheeks, tear and sparkles, as the Focusling's are.
 struct PetPalette {
     let species: PetSpecies
     let reduced: Bool
@@ -112,7 +112,7 @@ struct PetPalette {
     func style(for paint: PetPaint) -> AnyShapeStyle {
         switch paint {
         case .body:
-            // A soft light from above, as on the Lockling.
+            // A soft light from above, as on the Focusling.
             let colour = species.bodyColour
             return AnyShapeStyle(LinearGradient(
                 colors: [colour.mix(with: .white, by: 0.14), colour.mix(with: .black, by: 0.06)],
@@ -131,7 +131,7 @@ struct PetPalette {
         case .shine, .catchlight: return AnyShapeStyle(Color.white)
         // Always-On is drawn dark, so the face turns light there.
         case .face: return AnyShapeStyle(reduced ? Color.white.opacity(0.85) : Color.black.opacity(0.82))
-        // Lighter than the Lockling's, so it stays pink on the green and grey pets.
+        // Lighter than the Focusling's, so it stays pink on the green and grey pets.
         case .cheek: return AnyShapeStyle(Color.pink.mix(with: .white, by: 0.3))
         case .tongue: return AnyShapeStyle(Color.pink)
         case .tear: return AnyShapeStyle(Color.cyan)

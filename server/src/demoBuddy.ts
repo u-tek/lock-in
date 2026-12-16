@@ -17,7 +17,7 @@ export const DEMO_BUDDY_ID = "DemoBuddy0";
 export const DEMO_BUDDY_HANDLE = "demobuddy";
 /** 10 characters: within the Live Activity's 12. */
 export const DEMO_BUDDY_NAME = "Demo Buddy";
-/** Its own Lockling: tall, orange, winking, in a cap. */
+/** Its own Focusling: tall, orange, winking, in a cap. */
 export const DEMO_BUDDY_AVATAR = "b2.c5.e4.h3";
 export const DEMO_BUDDY_PROFILE: Readonly<RoomProfile> = { name: DEMO_BUDDY_NAME, avatar: DEMO_BUDDY_AVATAR };
 

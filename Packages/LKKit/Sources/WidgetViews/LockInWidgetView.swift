@@ -6,7 +6,7 @@ import Model
 import SwiftUI
 import WidgetKit
 
-/// The Lock in widget (small): your Lockling and a Lock in button that starts a 25-minute solo
+/// The Lock in widget (small): your Focusling and a Lock in button that starts a 25-minute solo
 /// session without opening the app; while a session runs, its countdown instead.
 ///
 /// The button is a `Button(intent:)` with `StartSessionIntent`, a `LiveActivityIntent`: iOS runs
@@ -66,7 +66,7 @@ public struct LockInWidgetView: View {
     }
 }
 
-/// The Lockling and today's minutes over the button.
+/// The Focusling and today's minutes over the button.
 private struct IdleLockIn: View {
     let avatar: AvatarCode
     let todayMinutes: Int
@@ -110,7 +110,7 @@ private struct IdleLockIn: View {
     }
 }
 
-/// A session going: the Lockling in its pose, what's going on, and the time.
+/// A session going: the Focusling in its pose, what's going on, and the time.
 private struct SessionLockIn<Time: View>: View {
     let avatar: AvatarCode
     let pose: CreaturePose

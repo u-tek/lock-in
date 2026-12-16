@@ -64,7 +64,7 @@ enum AppServices {
     }
 }
 
-/// The models behind the real app (not snapshots): the session engine, Lockin Plus, and the
+/// The models behind the real app (not snapshots): the session engine, Focuslings Plus, and the
 /// account and friends.
 @MainActor
 final class LiveServices {
@@ -79,7 +79,7 @@ final class LiveServices {
     /// The latest push-to-start token, for the M4 spike (`devices.push_to_start_token`). Saved
     /// in the App Group as it arrives, so a background launch has it straight away.
     private var pushToStartToken: String?
-    /// Lockin Plus following the account (M7).
+    /// Focuslings Plus following the account (M7).
     private var plusFollowsAccount: AnyCancellable?
 
     init() {
@@ -97,7 +97,7 @@ final class LiveServices {
         let account = AccountStore(api: api)
         let friends = FriendsStore(api: api, account: account)
         friends.analytics = AppServices.analytics
-        // Coins and Lockling items (M5): the server's signed in, this phone's signed out, which
+        // Coins and Focusling items (M5): the server's signed in, this phone's signed out, which
         // follow the engine's count.
         let shop = ShopStore(api: api, account: account, wallet: .appGroup(), wearing: engine.avatar, localEarned: engine.stats.coins)
         engine.$stats.map(\.coins).removeDuplicates().assign(to: &shop.$localEarned)
@@ -124,7 +124,7 @@ final class LiveServices {
         deepFocus = DeepFocusCoordinator(engine: engine, plus: plus)
         // From here on, including a background launch for the Lock in widget's button.
         widgets.watch(engine: engine, social: social)
-        // Lockin Plus follows the account (M7): its `plusUntil` counts, RevenueCat knows purchases
+        // Focuslings Plus follows the account (M7): its `plusUntil` counts, RevenueCat knows purchases
         // by its id, and after a purchase or a restore the server checks with RevenueCat.
         let plus = self.plus
         plus.afterPurchase = { [weak account] in
@@ -301,7 +301,7 @@ struct SocialModels {
     let squads: SquadsStore
     /// How many are locked in in each squad's open room, for Home's picker.
     let rooms: SquadRooms
-    /// Coins, the Lockling items you own, and the coin shop (M5).
+    /// Coins, the Focusling items you own, and the coin shop (M5).
     let shop: ShopStore
 
     /// Fetches the squads, then peeks into the ones with an open room. Signed out (or without a

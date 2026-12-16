@@ -1,4 +1,4 @@
-// Lockin Plus on the server (docs/milestones/M7.md, SPEC.md §2): who has it, from RevenueCat.
+// Focuslings Plus on the server (docs/milestones/M7.md, SPEC.md §2): who has it, from RevenueCat.
 //
 //   POST /webhooks/revenuecat   RevenueCat's event -> 200 { ok: true, result }
 //   POST /me/plus/refresh       -> { user }   (asks RevenueCat's REST API about the caller)
@@ -22,7 +22,7 @@ import { isShortID } from "./liveActivity.ts";
 import { refreshRoomPets } from "./sessions.ts";
 
 export const REVENUECAT_API = "https://api.revenuecat.com";
-/** The RevenueCat entitlement that is Lockin Plus. */
+/** The RevenueCat entitlement that is Focuslings Plus. */
 export const PLUS_ENTITLEMENT = "plus";
 /** Handled events are remembered this long: RevenueCat retries for much less. */
 export const REVENUECAT_EVENTS_KEPT_SECONDS = 90 * 24 * 60 * 60;

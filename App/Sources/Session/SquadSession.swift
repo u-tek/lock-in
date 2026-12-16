@@ -4,7 +4,7 @@ import Model
 import SwiftUI
 
 // The session screen's squad parts: the squadmates' row, the cheer picker, and a cheer landing
-// on your Lockling.
+// on your Focusling.
 
 typealias RoomMember = LockinAttributes.ContentState.Member
 typealias RoomCheer = LockinAttributes.ContentState.Cheer
@@ -40,7 +40,7 @@ struct SquadSessionInfo: Equatable {
 
 // MARK: - Squadmates
 
-/// Everyone else in the room, side by side: their Lockling in the pose for their state, their
+/// Everyone else in the room, side by side: their Focusling in the pose for their state, their
 /// name, and their countdown (or Done, Left). Tap one to cheer them on.
 struct SquadmatesRow: View {
     let members: [RoomMember]
@@ -239,7 +239,7 @@ struct CheerPicker: View {
 
 // MARK: - A cheer for you
 
-/// A cheer landing on your Lockling: the symbol pops in with who sent it, and drifts up as it
+/// A cheer landing on your Focusling: the symbol pops in with who sent it, and drifts up as it
 /// fades. Reduce Motion keeps it still.
 struct FloatingCheer: View {
     let kind: CheerKind

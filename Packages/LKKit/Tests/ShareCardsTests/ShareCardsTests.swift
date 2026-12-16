@@ -115,7 +115,7 @@ import UIKit
         }
     }
 
-    /// Not a blank picture: the middle of a story (the Locklings) isn't the colour of its corner
+    /// Not a blank picture: the middle of a story (the Focuslings) isn't the colour of its corner
     /// (the background).
     @Test func theCardHasSomethingOnIt() throws {
         let image = try #require(ShareCardRenderer.uiImage(Self.solo, kind: .story))

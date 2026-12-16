@@ -83,7 +83,7 @@ export interface LeaderboardEntry {
   sessions: number;
 }
 
-/** Lockin Plus is active (SPEC.md §2). Set by M7's purchases; nothing sets it before then. */
+/** Focuslings Plus is active (SPEC.md §2). Set by M7's purchases; nothing sets it before then. */
 export function hasPlus(user: Pick<UserRow, "plus_until">, now: number): boolean {
   return user.plus_until !== null && user.plus_until > now;
 }
@@ -144,7 +144,7 @@ export function notMember(): HttpError {
 }
 
 function plusRequired(limit: "squads" | "members"): HttpError {
-  const message = limit === "squads" ? "Lockin Plus lets you be in up to 3 squads" : "This squad is full. Lockin Plus squads hold up to 6.";
+  const message = limit === "squads" ? "Focuslings Plus lets you be in up to 3 squads" : "This squad is full. Focuslings Plus squads hold up to 6.";
   return apiError(402, "plus_required", message, { limit });
 }
 
@@ -310,7 +310,7 @@ export async function setPetAccessory(context: AuthedContext, squadId: string): 
   const accessory = body.accessory;
   if (accessory !== null && !isPetAccessory(accessory)) throw apiError(422, "accessory_invalid", "accessory must be one of the pet's accessories (pet.<n>) or null");
   if (accessory !== null && !(await db.squadBoosted(squadId, now))) {
-    throw apiError(402, "plus_required", "Squad Boost: when someone in the squad has Lockin Plus, the pet can wear this", { limit: "boost" });
+    throw apiError(402, "plus_required", "Squad Boost: when someone in the squad has Focuslings Plus, the pet can wear this", { limit: "boost" });
   }
   await db.setPetAccessory(squadId, accessory);
   const open = await db.openSessionOfSquad(squadId);

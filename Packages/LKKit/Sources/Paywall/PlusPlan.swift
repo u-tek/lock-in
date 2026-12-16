@@ -1,6 +1,6 @@
 import Foundation
 
-/// The ways to buy Lockin Plus (SPEC.md §2). Prices are the starting prices to test; the App
+/// The ways to buy Focuslings Plus (SPEC.md §2). Prices are the starting prices to test; the App
 /// Store's own (`PlusStore.displayPrice(for:)`) replace them once the products load.
 public enum PlusPlan: String, CaseIterable, Identifiable, Sendable {
     case yearly

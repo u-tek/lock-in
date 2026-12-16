@@ -110,7 +110,7 @@ enum SnapshotGallery {
                 HomeScreen(engine: engine, plus: plus, social: social, squadID: SnapshotData.squad.id)
             })
         case "home.custom":
-            // Lockin Plus's custom length (M7), from Home's Custom tile, shown as a screen.
+            // Focuslings Plus's custom length (M7), from Home's Custom tile, shown as a screen.
             return AnyView(CustomLengthSheet(minutes: .constant(45)))
         case "session":
             // The first session, so the "lock your phone" hint shows.
@@ -154,7 +154,7 @@ enum SnapshotGallery {
                 SessionCover(engine: engine, plus: plus, social: social)
             })
         case "finished.squad":
-            // The first squad session completed: Lockin Plus's moment.
+            // The first squad session completed: Focuslings Plus's moment.
             return AnyView(PreviewModels(phase: SnapshotData.finished(now: now), stats: SnapshotData.regular, squads: [SnapshotData.squad]) { engine, plus, social in
                 SessionCover(engine: engine, plus: plus, social: social, firstSquadFinish: true)
             })
@@ -749,7 +749,7 @@ struct PreviewModels<Content: View>: View {
     ///   - isConfigured: false for a build without a server.
     ///   - coins: the shop's balance signed out (M5); the stats' coins unless said. Signed in,
     ///     it's the account's.
-    ///   - owned: the shop items owned; what the sample Lockling wears unless said.
+    ///   - owned: the shop items owned; what the sample Focusling wears unless said.
     init(
         phase: SessionEngine.Phase = .idle,
         stats: FocusStats,

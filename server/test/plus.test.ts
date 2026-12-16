@@ -1,4 +1,4 @@
-// M7, Lockin Plus on the server (docs/milestones/M7.md), through the whole Worker: RevenueCat's
+// M7, Focuslings Plus on the server (docs/milestones/M7.md), through the whole Worker: RevenueCat's
 // webhook, POST /me/plus/refresh against a fake RevenueCat, Squad Boost and the pet's accessories
 // (in GET /squads and in the room's `p.k`), and streak freezes across months and time zones.
 
@@ -334,7 +334,7 @@ describe("Squad Boost", () => {
     expect((await call(outsider, "PATCH", "/squads/nope/pet", { accessory: 1 })).body.code).toBe("not_member");
   });
 
-  test("the accessories are the squad's, not a Lockling's: never owned, never bought", async () => {
+  test("the accessories are the squad's, not a Focusling's: never owned, never bought", async () => {
     setPlus(ava, T0 + MONTH);
     expect((await call(ava, "GET", "/me/cosmetics")).body.owned.filter((id: string) => id.startsWith("pet."))).toEqual([]);
     expect((await call(noor, "POST", "/shop/buy", { itemId: "pet.1" })).body.code).toBe("plus_required");

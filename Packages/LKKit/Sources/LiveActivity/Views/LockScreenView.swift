@@ -10,17 +10,17 @@ import WidgetKit
 /// It draws no background and the widget extension sets none (no `activityBackgroundTint`), so it
 /// sits on the system's default Live Activity background like Apple's own activities, and follows
 /// the system's appearance (design/SYSTEM.md). Text uses the hierarchical styles, which stay
-/// vibrant there; colour comes from the Locklings, the bar, and your own countdown only in the
+/// vibrant there; colour comes from the Focuslings, the bar, and your own countdown only in the
 /// dark appearance, since the state colours are made for black and too faint as text on the light
 /// background (`CountdownText.resolve(_:for:in:)`). Two places are always dark: StandBy, which is
 /// full-bleed black, and Always-On, which the system draws "as if in Dark Mode". The view says so
 /// itself, so the Live Activity Lab's stand-ins match.
 ///
-/// Squad: the squad name and how many are locked in, a row of up to six Locklings with names and
+/// Squad: the squad name and how many are locked in, a row of up to six Focuslings with names and
 /// their own countdowns, and the pet. While a cheer for you is in the content-state, the count's
-/// line says who sent it instead ("Noor cheered you on"), so nothing moves. Solo: your Lockling,
+/// line says who sent it instead ("Noor cheered you on"), so nothing moves. Solo: your Focusling,
 /// what you're doing, your countdown, a bar that fills as the session runs, and Pause or Resume
-/// and End. StandBy swaps in a big Lockling and a huge countdown, and leaves the buttons for the
+/// and End. StandBy swaps in a big Focusling and a huge countdown, and leaves the buttons for the
 /// phone in your hand. Every layout stays under 160 points tall, StandBy included, where the
 /// system starts cutting content off (SPEC.md §3).
 /// Text grows with Dynamic Type only as far as that allows (`ActivityTextSize`);
@@ -29,7 +29,7 @@ import WidgetKit
 /// The height estimates in the layouts below use SF Pro's line height, about 1.19 times the point
 /// size, rounded to the pixel: Headline 20.3, Subheadline 18, Footnote 15.7, Caption 14.3,
 /// Title 2 26.3, and one step up (xLarge) Headline 22.7, Subheadline 20.3, Footnote 17.9,
-/// Caption 16.7, Title 2 28.6. Locklings are fixed sizes.
+/// Caption 16.7, Title 2 28.6. Focuslings are fixed sizes.
 public struct LockScreenView: View {
     /// Which layout to draw.
     public enum Layout: Hashable, Sendable {
@@ -112,7 +112,7 @@ public struct LockScreenView: View {
 /// the default size, because the system scales the view up from there, and it truncates past
 /// 160 points just as on the Lock Screen (LockScreenHeightTests measures both).
 ///
-/// The row's Locklings are 34 points: large enough for their hats and props, small enough that
+/// The row's Focuslings are 34 points: large enough for their hats and props, small enough that
 /// six fit across an iPhone SE.
 private struct SquadLayout: View {
     let presentation: LiveActivityPresentation
@@ -189,18 +189,18 @@ private struct SquadLayout: View {
 
 // MARK: - Solo
 
-/// Your Lockling beside what you're doing and your countdown, the bar under them, and the buttons
+/// Your Focusling beside what you're doing and your countdown, the bar under them, and the buttons
 /// under that:
 ///
-///     [Lockling]  Locked in             14:59
+///     [Focusling]  Locked in             14:59
 ///     [        ]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ///     [        ]  (⏸ Pause)  (✕ End)
 ///
 /// About 100 points tall at the default text size: 12 + the column (title 26.3 + 8 + bar 4 + 8 +
-/// small buttons about 28 = 74.3) + 12, the Lockling's 52 centred beside it. About 106 at xLarge.
-/// Once the session is over there are no buttons and it's about 76, the Lockling's height.
+/// small buttons about 28 = 74.3) + 12, the Focusling's 52 centred beside it. About 106 at xLarge.
+/// Once the session is over there are no buttons and it's about 76, the Focusling's height.
 ///
-/// StandBy is the "desk mode" shot (SPEC.md §1.7): a big Lockling and the time as the hero, with
+/// StandBy is the "desk mode" shot (SPEC.md §1.7): a big Focusling and the time as the hero, with
 /// what you're doing and the bar under them. About 142 points: 12 + timer 85.9 + 12 + headline
 /// 20.3 + 12. No buttons there: the phone is on a stand across the desk.
 private struct SoloLayout: View {
@@ -290,7 +290,7 @@ private struct SoloLayout: View {
 
 /// The small activity family: about 160 × 70 points on Apple Watch, with the system's margins
 /// around it. You, your time, and how many are locked in (or who cheered you on): about 66
-/// points, Lockling 24 + timer 26.3 + status 15.7. No buttons: the HIG keeps them out of the Smart
+/// points, Focusling 24 + timer 26.3 + status 15.7. No buttons: the HIG keeps them out of the Smart
 /// Stack, which CarPlay shares.
 private struct SmartStackLayout: View {
     let presentation: LiveActivityPresentation

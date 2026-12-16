@@ -3,7 +3,7 @@ import Core
 import Foundation
 import Model
 
-/// A Lockin API made of fixed answers: what the preview stores run on, so snapshots show the real
+/// A Focuslings API made of fixed answers: what the preview stores run on, so snapshots show the real
 /// screens without a network, a Keychain or a server.
 public struct PreviewAPI: LockinAPI {
     public var isConfigured: Bool
@@ -250,7 +250,7 @@ public struct PreviewAPI: LockinAPI {
         SessionInfo(id: "rmPreviewDB", squadId: squadId, hostId: "DemoBuddy0", status: SessionInfo.open, createdAt: 1_791_900_000)
     }
 
-    // MARK: - Lockin Plus
+    // MARK: - Focuslings Plus
 
     public func refreshPlus() async throws -> User {
         user ?? Self.sampleUser

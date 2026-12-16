@@ -19,7 +19,7 @@ struct RevenueCatPlan: Sendable {
     let pricePerMonth: String?
 }
 
-/// Lockin Plus through RevenueCat's SDK. `PlusStore` makes one only when the build has a key, and
+/// Focuslings Plus through RevenueCat's SDK. `PlusStore` makes one only when the build has a key, and
 /// nothing here touches RevenueCat before `configure(userID:)`.
 @MainActor
 final class RevenueCatPurchases {
@@ -38,7 +38,7 @@ final class RevenueCatPurchases {
         self.apiKey = apiKey
     }
 
-    /// Configures the SDK, once, as the Lockin account `userID`, or anonymous before signing in.
+    /// Configures the SDK, once, as the Focuslings account `userID`, or anonymous before signing in.
     func configure(userID: String?) {
         guard !isConfigured else { return }
         isConfigured = true
@@ -58,7 +58,7 @@ final class RevenueCatPurchases {
         guard isConfigured else { return [:] }
         let offerings = try await Purchases.shared.offerings()
         guard let offering = offerings.current ?? offerings.all[Self.offering] else {
-            Log.app.error("RevenueCat has no offering for Lockin Plus")
+            Log.app.error("RevenueCat has no offering for Focuslings Plus")
             packages = [:]
             return [:]
         }
@@ -125,12 +125,12 @@ final class RevenueCatPurchases {
         do {
             return Self.hasPlus(try await Purchases.shared.customerInfo())
         } catch {
-            Log.app.error("Couldn't read Lockin Plus from RevenueCat")
+            Log.app.error("Couldn't read Focuslings Plus from RevenueCat")
             return nil
         }
     }
 
-    /// Tells RevenueCat who this is: `logIn` with the Lockin account's id, so purchases follow the
+    /// Tells RevenueCat who this is: `logIn` with the Focuslings account's id, so purchases follow the
     /// account to other phones and the server's webhook knows whose they are, or `logOut` back to
     /// anonymous after signing out. Whether Plus is on afterwards; nil when nothing changed or it
     /// didn't work.

@@ -73,7 +73,7 @@ extension SessionEngine {
 
     // MARK: - Squad sessions
 
-    /// Gives the engine the Lockin API, or takes it away (nil: solo only). Call at launch, before
+    /// Gives the engine the Focuslings API, or takes it away (nil: solo only). Call at launch, before
     /// the Live Activity's buttons can reach the engine. A squad session restored from the last
     /// launch catches up with its room straight away.
     public func configure(api: (any LockinAPI)?) {

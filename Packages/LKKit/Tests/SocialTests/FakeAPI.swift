@@ -4,7 +4,7 @@ import Foundation
 import Model
 @testable import Social
 
-/// A Lockin API that answers from fixed values and records every call, for the store tests. It
+/// A Focuslings API that answers from fixed values and records every call, for the store tests. It
 /// clears its token on a 401 and stores one on sign-in, as `APIClient` does.
 final class FakeAPI: LockinAPI, @unchecked Sendable {
     enum Call: Equatable, Sendable {
@@ -265,7 +265,7 @@ final class FakeAPI: LockinAPI, @unchecked Sendable {
         }
     }
 
-    // MARK: Lockin Plus
+    // MARK: Focuslings Plus
 
     func refreshPlus() async throws -> User {
         try answer(.refreshPlus, route: "refreshPlus") { answers in

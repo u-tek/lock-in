@@ -156,7 +156,7 @@ describe("who's told", () => {
     expect(app.apnsAuth.calls).toEqual([{ name: "global", path: "/token" }]);
   });
 
-  test("the name is the opener's Live Activity name: display name, else handle, else Lockling", async () => {
+  test("the name is the opener's Live Activity name: display name, else handle, else Focusling", async () => {
     const handled = await app.user("verylonghandle123", null);
     const nameless = await app.signIn("sub.nameless");
     plus();
@@ -165,7 +165,7 @@ describe("who's told", () => {
     await openAndEnd(handled, squadId);
     app.clock.now += SQUAD_ALERT_INTERVAL_SECONDS;
     await openAndEnd(nameless, squadId);
-    expect(alerts().map((request) => JSON.parse(request.body).aps.alert.body)).toEqual(["verylonghand is locking in 🔒", "Lockling is locking in 🔒"]);
+    expect(alerts().map((request) => JSON.parse(request.body).aps.alert.body)).toEqual(["verylonghand is locking in 🔒", "Focusling is locking in 🔒"]);
     expect(lockinAlertPayload({ squadId, squadName: "🔒".repeat(20), sessionId: "r7Kq2xP9aL", openerId: ava.user.id, openerName: "🦊".repeat(12) }).aps.alert).toEqual({
       title: "🔒".repeat(20),
       body: `${"🦊".repeat(12)} is locking in 🔒`,

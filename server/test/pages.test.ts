@@ -36,9 +36,9 @@ function expectLockedDown(headers: Headers, text: string) {
 
 describe("GET /privacy, /terms, /support", () => {
   for (const [path, file, title] of [
-    ["/privacy", "privacy-policy.md", "Lockin Privacy Policy"],
-    ["/terms", "terms.md", "Lockin Terms of Use"],
-    ["/support", "support.md", "Lockin Support"],
+    ["/privacy", "privacy-policy.md", "Focuslings Privacy Policy"],
+    ["/terms", "terms.md", "Focuslings Terms of Use"],
+    ["/support", "support.md", "Focuslings Support"],
   ] as const) {
     test(`${path} is ${file}, with its title, under the CSP`, async () => {
       const { status, headers, text } = await page(path);
@@ -73,7 +73,7 @@ describe("GET /privacy, /terms, /support", () => {
   }
 
   test("a finished page is indexed and has no draft banner", () => {
-    const { document, drafts } = markdownDocument("# Lockin Privacy Policy\n\nAll done. Email <privacy@lockin.app>.", "Fallback", "About privacy.");
+    const { document, drafts } = markdownDocument("# Focuslings Privacy Policy\n\nAll done. Email <privacy@lockin.app>.", "Fallback", "About privacy.");
     expect(drafts).toBe(0);
     expect(document).not.toContain("noindex");
     expect(document).not.toContain("Draft.");
@@ -104,7 +104,7 @@ describe("GET /", () => {
     const { status, headers, text } = await page("/");
     expect(status).toBe(200);
     expectLockedDown(headers, text);
-    expect(text).toContain("<title>Lockin</title>");
+    expect(text).toContain("<title>Focuslings</title>");
     expect(text).toContain("<h1>Focus with friends, live on your Lock Screen.</h1>");
     expect(text).toContain('<mark class="owner">[OWNER: App Store link]</mark>');
     expect(text).not.toContain("apps.apple.com");
@@ -116,7 +116,7 @@ describe("GET /", () => {
     const store = "https://apps.apple.com/app/lockin/id1234567890";
     app.env.APP_STORE_URL = ` ${store}\n`;
     const { headers, text } = await page("/");
-    expect(text).toContain(`<a class="button" href="${store}">Get Lockin on the App Store</a>`);
+    expect(text).toContain(`<a class="button" href="${store}">Get Focuslings on the App Store</a>`);
     expect(text).not.toContain("[OWNER:");
     expect(text).not.toContain("noindex");
     expect(headers.get("x-robots-tag")).toBeNull();

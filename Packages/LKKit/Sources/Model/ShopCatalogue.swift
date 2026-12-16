@@ -1,6 +1,6 @@
 import Foundation
 
-/// One part of a Lockling the shop sells: the parts of an avatar code (`AvatarCode`), by the
+/// One part of a Focusling the shop sells: the parts of an avatar code (`AvatarCode`), by the
 /// names the server uses (`ShopItem.part` in docs/milestones/M5.md).
 public enum ShopPart: String, Codable, CaseIterable, Sendable, Identifiable {
     case body
@@ -44,9 +44,9 @@ public struct ShopItem: Codable, Hashable, Sendable, Identifiable {
     public var part: ShopPart
     /// Never 0.
     public var option: Int
-    /// Coins; 0 for Plus items, which aren't bought but come with Lockin Plus.
+    /// Coins; 0 for Plus items, which aren't bought but come with Focuslings Plus.
     public var price: Int
-    /// A Lockin Plus item (SPEC.md §2): yours while Plus lasts, never sold for coins.
+    /// A Focuslings Plus item (SPEC.md §2): yours while Plus lasts, never sold for coins.
     public var plus: Bool
 
     public init(id: String, part: ShopPart, option: Int, price: Int, plus: Bool) {

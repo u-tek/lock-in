@@ -5,7 +5,7 @@ import SwiftUI
 import WidgetKit
 
 /// The Squad pet widget: the pet, its mood, the streak and the squad's name (SPEC.md §1.5, "lives
-/// in Home/Lock Screen widgets the rest of the time"). With no squad, your Lockling and your own
+/// in Home/Lock Screen widgets the rest of the time"). With no squad, your Focusling and your own
 /// streak.
 ///
 /// Small and medium on the Home Screen; circular and rectangular on the Lock Screen. The widget
@@ -62,7 +62,7 @@ public struct SquadPetWidgetView: View {
 }
 
 extension PetWidgetContent {
-    /// The colour behind the widget (`WidgetSurface`): the pet's mood, or your Lockling's colour.
+    /// The colour behind the widget (`WidgetSurface`): the pet's mood, or your Focusling's colour.
     public var accent: Color {
         switch self {
         case .squad(let squad): LKColor.petMood(squad.mood)
@@ -238,7 +238,7 @@ private struct SquadRectangular: View {
 
 // MARK: - Solo
 
-/// No squad yet: your Lockling and your own streak.
+/// No squad yet: your Focusling and your own streak.
 private struct SoloSmall: View {
     let avatar: AvatarCode
     let streak: Int
@@ -263,7 +263,7 @@ private struct SoloSmall: View {
     }
 }
 
-/// Your Lockling large, your streak in big type, today's minutes, and a nudge towards a squad.
+/// Your Focusling large, your streak in big type, today's minutes, and a nudge towards a squad.
 private struct SoloMedium: View {
     let avatar: AvatarCode
     let streak: Int
@@ -459,7 +459,7 @@ private enum SoloWords {
 
 /// Sizes the widgets are drawn at, in points.
 enum WidgetMetrics {
-    /// The pet or Lockling in a small widget, under the name and over the streak.
+    /// The pet or Focusling in a small widget, under the name and over the streak.
     static let smallCreature: CGFloat = 76
     /// Beside the words in a medium widget.
     static let mediumCreature: CGFloat = 112
@@ -469,6 +469,6 @@ enum WidgetMetrics {
     static let circularCreatureAlone: CGFloat = 48
     /// Beside the words in the rectangular Lock Screen widget.
     static let rectangularCreature: CGFloat = 44
-    /// The Lock in widget's Lockling.
+    /// The Lock in widget's Focusling.
     static let lockInCreature: CGFloat = 52
 }

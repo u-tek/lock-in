@@ -10,9 +10,9 @@ import SwiftUI
 // - Countdowns are `Text(timerInterval:)` and progress is `ProgressView(timerInterval:)`, so they
 //   tick on the device with no pushes.
 // - No images from the network or asset catalogues: SF Symbols and shapes only. Members are
-//   Locklings (`CreatureView`), drawn in shapes from their avatar codes; the squad pet is a
+//   Focuslings (`CreatureView`), drawn in shapes from their avatar codes; the squad pet is a
 //   `PetView`, drawn from its pet code.
-// - With `isLuminanceReduced` (Always-On) nothing glows: Locklings and the pet become outlines,
+// - With `isLuminanceReduced` (Always-On) nothing glows: Focuslings and the pet become outlines,
 //   bars dim.
 // - No padding of our own inside the island: the system's region margins place everything.
 //
@@ -30,7 +30,7 @@ enum ActivityFont {
     static let headline = LKFont.headline
     /// "1 of 6 locked in" beside or under the squad name: Footnote medium.
     static let status = LKFont.footnote.weight(.medium)
-    /// Names under Locklings, and the pet row: Caption medium.
+    /// Names under Focuslings, and the pet row: Caption medium.
     static let caption = LKFont.caption.weight(.medium)
 }
 
@@ -45,7 +45,7 @@ enum ActivityTimer {
     /// Your countdown beside the camera in the expanded island: Title 2 semibold, the Lock
     /// Screen's size, so the time is the biggest thing there.
     static let expanded = LKTypeStyle.timerLockScreen
-    /// Squadmates' countdowns under their Locklings: Subheadline semibold, a step under yours.
+    /// Squadmates' countdowns under their Focuslings: Subheadline semibold, a step under yours.
     static let squadmate = LKTypeStyle.timerSquadmate
     /// Your countdown beside the squad name in StandBy: 40 points, as large as fits beside it.
     static let standBySquad = LKTypeStyle.timerStandBySmall
@@ -53,7 +53,7 @@ enum ActivityTimer {
     static let smartStack = LKTypeStyle.timerLockScreen
 
     /// StandBy's solo hero: 72 points, unless the timer needs its hours digit. "1:29:59" at 72
-    /// points is about 270 points wide, which beside the Lockling is more than an iPhone has.
+    /// points is about 270 points wide, which beside the Focusling is more than an iPhone has.
     static func standBySolo(for countdown: LiveActivityPresentation.Countdown) -> LKTypeStyle {
         countdown.needsHours ? .timerStandBySmall : .timerStandBy
     }
@@ -75,7 +75,7 @@ enum ActivityTextSize {
     static let fixedRegion = ...DynamicTypeSize.large
 }
 
-/// Lockling sizes and margins per presentation. A Lockling fills its square and stays inside it
+/// Focusling sizes and margins per presentation. A Focusling fills its square and stays inside it
 /// in every pose, so these are the sizes laid out, with no padding round them. From 28 points up
 /// it draws its hat and what it's holding; under that, just the lock and its face.
 enum ActivityMetrics {
@@ -102,7 +102,7 @@ enum ActivityMetrics {
     /// above and below. The one exception to the 4-point grid; the value is Apple's, not ours.
     static let lockScreenMargin: CGFloat = 14
 
-    /// Every Lockling size the presentations draw, for the tests.
+    /// Every Focusling size the presentations draw, for the tests.
     static let creatureSizes: [CGFloat] = [
         islandCreature, expandedCreature, expandedRowCreature, lockScreenRowCreature, soloCreature,
         soloStandByCreature, smartStackCreature,
@@ -163,7 +163,7 @@ struct CountdownText: View {
         /// Always-On, the Smart Stack and the dark Lock Screen. On the light Lock Screen it
         /// resolves to primary (`resolve(_:for:in:)`).
         case tone
-        /// The primary text style: squadmates' times, whose Locklings already show their state.
+        /// The primary text style: squadmates' times, whose Focuslings already show their state.
         case primary
         /// The secondary text style. Words ("Done", "Left") always take it, whatever was asked:
         /// a finished member steps back.
@@ -217,7 +217,7 @@ struct CountdownText: View {
 
     /// The ink a countdown is drawn in. A word is always secondary. The state colours are made for
     /// black: on the light Lock Screen's default background teal, orange and green are under 3:1 as
-    /// text, so your own time takes the primary style there. The Lockling's pose and the bar still
+    /// text, so your own time takes the primary style there. The Focusling's pose and the bar still
     /// carry the state.
     static func resolve(_ ink: Ink, for countdown: LiveActivityPresentation.Countdown, in scheme: ColorScheme) -> Ink {
         if countdown.staticText != nil { return .secondary }
@@ -281,10 +281,10 @@ struct SessionProgressBar: View {
     }
 }
 
-/// A member as a column, like a share sheet's people: their Lockling, name and countdown. One
+/// A member as a column, like a share sheet's people: their Focusling, name and countdown. One
 /// VoiceOver element that names them, says their state and reads a running timer as its value.
 ///
-/// About 68 points tall at the default text size on the Lock Screen: Lockling 34 + 2 + name 14.3
+/// About 68 points tall at the default text size on the Lock Screen: Focusling 34 + 2 + name 14.3
 /// + countdown 18; 64 in the expanded island's 30-point row.
 struct MemberColumn: View {
     let member: LiveActivityPresentation.Member
@@ -425,7 +425,7 @@ struct SquadStatus: View {
 }
 
 /// A cheer's symbol in its own colour. In Always-On nothing glows, so it's the symbol's outline
-/// in the secondary style there, as the Locklings become outlines.
+/// in the secondary style there, as the Focuslings become outlines.
 ///
 /// When a new cheer replaces one of another kind the symbol swaps with the system's replace
 /// effect: a content transition, which Live Activities do animate (an animation modifier they'd

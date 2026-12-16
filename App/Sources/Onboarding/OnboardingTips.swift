@@ -24,7 +24,7 @@ enum OnboardingTip: String, CaseIterable, Identifiable {
 
     var message: String {
         switch self {
-        case .lockScreen: "Everyone's timer, right there, without opening Lockin."
+        case .lockScreen: "Everyone's timer, right there, without opening Focuslings."
         case .deskMode: "StandBy turns your session into a big clock across the desk."
         }
     }
@@ -63,7 +63,7 @@ private struct OnboardingTipsPresenter: ViewModifier {
     @State private var tips: [OnboardingTip] = []
     @State private var isPresented = false
 
-    /// Long enough for the Lockling's cheer and the coins.
+    /// Long enough for the Focusling's cheer and the coins.
     private static let delay: Duration = .milliseconds(1_400)
 
     func body(content: Content) -> some View {
