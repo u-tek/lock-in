@@ -1,5 +1,7 @@
 import Core
 import DesignSystem
+import LiveActivity
+import Model
 import Notifications
 import SwiftUI
 import UIKit
@@ -36,6 +38,8 @@ struct DeveloperMenu: View {
                     MenuRow(title: "Design tokens", systemImage: "paintpalette.fill", color: .pink)
                 }
             }
+
+            SquadPreviewSection()
 
             pushToStartSpike
 
@@ -167,5 +171,74 @@ private struct MenuRow: View {
         } icon: {
             LKIconTile(systemName: systemImage, color: color)
         }
+    }
+}
+
+/// A made-up squad's Live Activity on this iPhone, with no server and no push entitlement, so a
+/// sideloaded build can show friends' timers in the Dynamic Island and on the Lock Screen. It's
+/// the Lab's "Squad of 4" sample started for real: the timers tick by themselves, and nothing
+/// updates it. It ends from here, or as an orphan on the next launch.
+private struct SquadPreviewSection: View {
+    @State private var running = false
+    @State private var problem: String?
+
+    /// The sample's session id: how the menu finds its own activity among the running ones.
+    private static var previewSID: String { LiveActivitySamples.squadOfFour().attributes.sid }
+
+    var body: some View {
+        Section {
+            if running {
+                Button("End the squad preview", systemImage: "stop.fill", role: .destructive) {
+                    Task { await end() }
+                }
+            } else {
+                Button {
+                    start()
+                } label: {
+                    MenuRow(title: "Start a squad preview", systemImage: "person.3.fill", color: .blue)
+                }
+            }
+            if let problem {
+                Text(problem)
+                    .foregroundStyle(.secondary)
+            }
+        } header: {
+            Text("Squad preview")
+        } footer: {
+            Text("Shows a made-up squad of four in your Dynamic Island and on your Lock Screen, with their timers and your pet, so you can see it without the server. Lock your phone to look. Only on this iPhone.")
+        }
+        .onAppear {
+            guard SnapshotMode.current == nil else { return }
+            running = Self.previewActivities().isEmpty == false
+        }
+    }
+
+    private static func previewActivities() -> [LockinActivity] {
+        AppServices.liveActivities.activities.filter { $0.attributes.sid == previewSID }
+    }
+
+    private func start() {
+        guard SnapshotMode.current == nil else { return }
+        let sample = LiveActivitySamples.squadOfFour()
+        do {
+            try AppServices.liveActivities.start(
+                attributes: sample.attributes,
+                state: sample.state,
+                takesPushes: false
+            )
+            problem = nil
+            running = true
+        } catch LiveActivityError.disabled {
+            problem = "Live Activities are off. Turn them on in Settings › Focuslings, then try again."
+        } catch {
+            problem = "The preview couldn't start (\(error))."
+        }
+    }
+
+    private func end() async {
+        for activity in Self.previewActivities() {
+            await AppServices.liveActivities.end(activity, state: nil, dismissal: .immediate)
+        }
+        running = false
     }
 }
