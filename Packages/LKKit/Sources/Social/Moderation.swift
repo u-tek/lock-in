@@ -167,7 +167,7 @@ enum ModerationWords {
     ]
 
     static let reserved: Set<String> = [
-        "admin", "administrator", "lockin", "lockinapp", "support", "help", "official", "staff",
+        "admin", "administrator", "lockin", "lockinapp", "focuslings", "focusling", "focuslingsapp","support", "help", "official", "staff",
         "moderator", "mod", "apple", "system", "root", "null", "undefined", "everyone", "demo",
         "demobuddy", "team",
     ]
