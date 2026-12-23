@@ -41,7 +41,8 @@ different places.
 The app is ready to take the bundle ID: the build reads it from the `LK_BUNDLE_ID` secret, and
 every other identifier comes from it. The server needs it once, in `APNS_BUNDLE_ID` in
 `server/wrangler.toml`; tell Claude the bundle ID (it isn't a secret) and it can commit that line.
-Step 6 (registering your iPhone) is only for direct installs; TestFlight doesn't need it.
+Step 6 (registering an iPhone) is probably covered already: CI only needs one device on the team,
+and your other app's TestFlight build signed, so check the Devices page before adding one.
 
 ## What you'll collect
 
