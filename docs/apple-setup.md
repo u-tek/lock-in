@@ -14,6 +14,35 @@ copy. They go into GitHub's repository secrets (step 12) and the Worker's secret
 nowhere else. Both `.p8` files below are named `AuthKey_<id>.p8`; they are different keys for
 different places.
 
+## Where you stand (23 December 2026)
+
+**Covered already**, from your other app's TestFlight upload on 23 December:
+
+- **Step 1:** the paid Apple Developer Program is active.
+- **Step 10:** App Store Connect API access is granted, and you have an API key. If that key's
+  access is **Admin**, use the same Key ID, Issuer ID and `.p8` for this repo's secrets in step 12.
+  If it isn't Admin, make a second key with Admin access (no new approval wait).
+
+**Left for you, in this order:**
+
+1. **Step 2, the bundle ID.** It's permanent once the first build is uploaded. Options:
+   - `com.utek.focuslings`: matches your GitHub name, u-tek.
+   - `com.<yourname>.focuslings`: your own name in place of `<yourname>`.
+   - `app.focuslings.ios`: only if you plan to buy a Focuslings domain.
+2. **Steps 3 to 5:** the App Group and the two App IDs, from that bundle ID.
+3. **Step 7:** register the three Deep Focus App IDs and request Family Controls. Apple can take
+   days to weeks, so do it straight after step 5.
+4. **Step 8:** the APNs key, for pushes.
+5. **Step 9:** the app in App Store Connect, named Focuslings, and a TestFlight group.
+6. **Step 11:** a free Cloudflare account and the Worker deploy, for squads and friends.
+7. **Step 12:** the GitHub secrets, with `LK_BUNDLE_ID` set to your bundle ID.
+8. **Step 13:** the first TestFlight build.
+
+The app is ready to take the bundle ID: the build reads it from the `LK_BUNDLE_ID` secret, and
+every other identifier comes from it. The server needs it once, in `APNS_BUNDLE_ID` in
+`server/wrangler.toml`; tell Claude the bundle ID (it isn't a secret) and it can commit that line.
+Step 6 (registering your iPhone) is only for direct installs; TestFlight doesn't need it.
+
 ## What you'll collect
 
 | Value | Looks like | Goes into | Secret? |
